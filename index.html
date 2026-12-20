@@ -10,9 +10,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-/* ============================================================
-   DESIGN TOKENS
-   ============================================================ */
 :root{
   --bg: #0b0810;
   --surface: #191424;
@@ -54,9 +51,6 @@ body{
 button{font-family:inherit}
 [hidden]{display:none!important}
 
-/* ============================================================
-   APP FRAME
-   ============================================================ */
 .app{
   position:relative;
   width:100%;
@@ -80,9 +74,6 @@ button{font-family:inherit}
   }
 }
 
-/* ============================================================
-   REGISTRATION LAYER
-   ============================================================ */
 .reg-layer{
   position:absolute;inset:0;z-index:100;
   display:flex;flex-direction:column;
@@ -233,9 +224,6 @@ button{font-family:inherit}
   background:rgba(255,255,255,.09);
 }
 
-/* ============================================================
-   TOP CHROME
-   ============================================================ */
 .chrome{
   position:relative;
   z-index:20;
@@ -275,9 +263,6 @@ button{font-family:inherit}
 .snowdrift svg{width:100%;height:100%;display:block}
 .no-season .snowdrift{opacity:0;transform:translateY(-8px)}
 
-/* ============================================================
-   STAGE / SCREENS
-   ============================================================ */
 .stage{position:relative;flex:1;min-height:0}
 .screen{
   position:absolute;inset:0;
@@ -302,9 +287,6 @@ button{font-family:inherit}
   flex-shrink:0;
 }
 
-/* ============================================================
-   BUTTONS
-   ============================================================ */
 .btn-primary{
   width:100%;border:0;border-radius:16px;
   padding:15px 18px;
@@ -314,11 +296,9 @@ button{font-family:inherit}
   box-shadow:0 10px 28px color-mix(in srgb, var(--pink) 35%, transparent);
   transition:transform .13s ease, box-shadow .22s ease, filter .2s;
 }
-.btn-primary:active{transform:scale(.985);box-shadow:0 5px 16px color-mix(in srgb, var(--pink) 30%, transparent);filter:brightness(1.08)}
+.btn-primary:disabled{opacity:.6;cursor:not-allowed}
+.btn-primary:active:not(:disabled){transform:scale(.985);box-shadow:0 5px 16px color-mix(in srgb, var(--pink) 30%, transparent);filter:brightness(1.08)}
 
-/* ============================================================
-   MEDIA BLOCK
-   ============================================================ */
 .media-grid{
   display:grid;grid-template-columns:repeat(3, 1fr);gap:8px;
   width:100%;
@@ -331,11 +311,6 @@ button{font-family:inherit}
 .media-tile img,.media-tile video{
   width:100%;height:100%;object-fit:cover;display:block;
   background:var(--surface-2);
-}
-.media-tile.placeholder{
-  display:grid;place-items:center;font-size:22px;
-  background:linear-gradient(150deg, #2a1d4d, #3b1852);
-  color:#e9d5ff;
 }
 .media-remove{
   position:absolute;top:4px;right:4px;
@@ -360,9 +335,6 @@ button{font-family:inherit}
   text-align:left;width:100%;
 }
 
-/* ============================================================
-   CARD / PROFILE CARD
-   ============================================================ */
 .card{
   background:var(--surface);
   border:1px solid var(--border);
@@ -506,9 +478,6 @@ button{font-family:inherit}
 .ib-title{font-size:11.5px;font-weight:800;color:color-mix(in srgb, var(--purple) 60%, #fff);margin-bottom:5px;letter-spacing:.2px}
 .ib-text{font-size:13px;color:var(--dim);line-height:1.5}
 
-/* ============================================================
-   SEGMENTED CONTROL
-   ============================================================ */
 .seg-control{
   display:flex;gap:4px;padding:4px;border-radius:15px;
   background:var(--surface);border:1px solid var(--border);
@@ -533,9 +502,6 @@ button{font-family:inherit}
 .seg-control button.active b{background:rgba(255,255,255,.26)}
 .seg-control.small button{font-size:12px;padding:9px 6px}
 
-/* ============================================================
-   LIKES
-   ============================================================ */
 .likes-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .like-card{
   border:1px solid var(--border);border-radius:18px;overflow:hidden;
@@ -569,9 +535,6 @@ button{font-family:inherit}
 .empty-sub{font-size:13px;color:var(--dim);line-height:1.55;max-width:270px}
 .empty .btn-primary{margin-top:12px;max-width:250px}
 
-/* ============================================================
-   SEARCH
-   ============================================================ */
 .rand-card{
   background:var(--surface);border:1px solid var(--border);
   border-radius:22px;overflow:hidden;box-shadow:var(--shadow);
@@ -618,9 +581,6 @@ button{font-family:inherit}
 }
 .search-head span:last-child{color:color-mix(in srgb, var(--purple) 60%, #fff)}
 
-/* ============================================================
-   CHATS
-   ============================================================ */
 .search-wrap{position:relative;margin-bottom:15px}
 .search-wrap::before{
   content:'🔍';position:absolute;left:13px;top:50%;transform:translateY(-50%);
@@ -700,9 +660,6 @@ button{font-family:inherit}
 }
 .send-btn:active{transform:scale(.93)}
 
-/* ============================================================
-   PROFILE
-   ============================================================ */
 .profile-head{
   display:flex;align-items:center;gap:13px;
   padding:15px;border-radius:20px;
@@ -794,9 +751,6 @@ button{font-family:inherit}
 }
 .build{text-align:center;font-size:10.5px;color:var(--mute);padding:20px 0 8px;letter-spacing:.3px}
 
-/* ============================================================
-   TAB BAR
-   ============================================================ */
 .tabbar{
   position:relative;z-index:20;flex-shrink:0;
   display:grid;grid-template-columns:repeat(5,1fr);
@@ -858,9 +812,6 @@ button{font-family:inherit}
 }
 @keyframes twinkle{0%,100%{opacity:.5}50%{opacity:1}}
 
-/* ============================================================
-   SHEETS / MODALS
-   ============================================================ */
 .sheet-backdrop{
   position:absolute;inset:0;z-index:40;
   background:rgba(4,2,8,.66);
@@ -907,9 +858,6 @@ button{font-family:inherit}
 }
 .sheet-close:active{background:rgba(255,255,255,.12)}
 
-/* ============================================================
-   THEME PICKER
-   ============================================================ */
 .theme-grid{
   display:grid;grid-template-columns:repeat(3, 1fr);gap:10px;
 }
@@ -1018,32 +966,6 @@ button{font-family:inherit}
 }
 .field textarea{resize:vertical;min-height:82px;line-height:1.5}
 .field input::placeholder,.field textarea::placeholder{color:var(--mute)}
-.field .hint{
-  font-size:11.5px;color:var(--mute);margin-top:6px;line-height:1.45;
-}
-
-.game-pick{display:flex;flex-wrap:wrap;gap:6px}
-.pick{
-  font-size:12px;padding:8px 12px;border-radius:999px;
-  border:1px solid var(--border);background:var(--surface-2);
-  color:var(--dim);cursor:pointer;font-weight:700;
-  transition:all .16s ease;
-  font-family:inherit;
-}
-.pick:active{transform:scale(.95)}
-.pick.on{
-  background:linear-gradient(135deg, color-mix(in srgb, var(--purple) 32%, transparent), color-mix(in srgb, var(--pink) 20%, transparent));
-  border-color:color-mix(in srgb, var(--purple-l) 62%, transparent);
-  color:#f3e8ff;
-  box-shadow:0 0 14px color-mix(in srgb, var(--purple) 22%, transparent);
-}
-
-.sub-field-input{
-  margin-top:8px;
-  padding:10px 12px !important;
-  border-radius:12px !important;
-  font-size:13px !important;
-}
 
 .toast{
   position:absolute;left:50%;bottom:calc(var(--safe-b) + 88px);
@@ -1052,7 +974,7 @@ button{font-family:inherit}
   border:1px solid var(--border-2);
   border-radius:14px;padding:12px 17px;
   font-size:13px;font-weight:600;color:var(--text);
-  opacity:0;pointer-events:none;z-index:70;
+  opacity:0;pointer-events:none;z-index:120;
   box-shadow:0 12px 34px rgba(0,0,0,.5);
   transition:opacity .26s ease, transform .26s ease;
   white-space:nowrap;max-width:88%;overflow:hidden;text-overflow:ellipsis;
@@ -1081,13 +1003,11 @@ button{font-family:inherit}
 <body>
 
 <div class="app" id="app">
-
   <div class="reg-layer" id="regLayer" hidden></div>
-
   <div class="snowfall" id="snowfall" aria-hidden="true"></div>
 
   <header class="chrome">
-    <button class="icon-btn" id="btnBack" aria-label="Назад">
+    <button class="icon-btn" id="btnBack" aria-label="Назад" type="button">
       <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
     </button>
 
@@ -1105,10 +1025,10 @@ button{font-family:inherit}
     </div>
 
     <div class="chrome-actions">
-      <button class="icon-btn" id="btnMin" aria-label="Свернуть">
+      <button class="icon-btn" id="btnMin" aria-label="Свернуть" type="button">
         <svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg>
       </button>
-      <button class="icon-btn" id="btnMenu" aria-label="Меню">
+      <button class="icon-btn" id="btnMenu" aria-label="Меню" type="button">
         <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
       </button>
     </div>
@@ -1122,33 +1042,26 @@ button{font-family:inherit}
   </header>
 
   <main class="stage" id="stage">
-
     <section class="screen active" data-screen="search">
-      <div class="scroll">
-        <div id="searchCard"></div>
-      </div>
-      <div class="dock">
-        <button class="btn-primary" id="btnEditProfile">Редактировать анкету</button>
-      </div>
+      <div class="scroll"><div id="searchCard"></div></div>
+      <div class="dock"><button class="btn-primary" id="btnEditProfile" type="button">Редактировать анкету</button></div>
     </section>
 
     <section class="screen" data-screen="likes">
       <div class="scroll">
         <div class="seg-control" id="likesSeg">
-          <button data-ltab="incoming" class="active">Кто лайкнул <b id="cntIn">0</b></button>
-          <button data-ltab="outgoing">Мои лайки <b id="cntOut">0</b></button>
+          <button data-ltab="incoming" class="active" type="button">Кто лайкнул <b id="cntIn">0</b></button>
+          <button data-ltab="outgoing" type="button">Мои лайки <b id="cntOut">0</b></button>
         </div>
         <div id="likesContent"></div>
       </div>
     </section>
 
     <section class="screen" data-screen="random">
-      <div class="scroll">
-        <div id="randomWrap"></div>
-      </div>
+      <div class="scroll"><div id="randomWrap"></div></div>
       <div class="dock random-dock" id="randomDock">
-        <button class="round-btn skip" id="btnSkip" aria-label="Пропустить">✕</button>
-        <button class="round-btn like" id="btnLike" aria-label="Лайк">♥</button>
+        <button class="round-btn skip" id="btnSkip" aria-label="Пропустить" type="button">✕</button>
+        <button class="round-btn like" id="btnLike" aria-label="Лайк" type="button">♥</button>
       </div>
     </section>
 
@@ -1170,12 +1083,12 @@ button{font-family:inherit}
             <div class="p-name" id="profName" style="font-size:19px">—</div>
             <div class="p-meta" id="profMeta">—</div>
           </div>
-          <button class="icon-btn" id="btnPreview" title="Так видят вас" aria-label="Так видят вас">
+          <button class="icon-btn" id="btnPreview" title="Так видят вас" aria-label="Так видят вас" type="button">
             <svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>
           </button>
         </div>
 
-        <button class="level-row" id="btnLevel">
+        <button class="level-row" id="btnLevel" type="button">
           <div class="lr-top"><span>Мой уровень</span><span class="lr-lvl" id="lvlText">Lv. 1</span></div>
           <div class="bar"><i id="lvlBar" style="width:0%"></i></div>
           <div class="lr-sub" id="lvlSub">0 / 100 XP до Lv. 2</div>
@@ -1190,13 +1103,13 @@ button{font-family:inherit}
             <b>Romantic Premium</b>
             <span>Безлимитные лайки, буст анкеты и суперлайки</span>
           </div>
-          <button id="btnSub">Открыть</button>
+          <button id="btnSub" type="button">Открыть</button>
         </div>
 
         <div class="list">
-          <button class="list-item" id="btnBoost"><span class="li-ico">🚀</span><span>Буст анкеты</span><span class="li-arrow">›</span></button>
-          <button class="list-item" id="btnSettings"><span class="li-ico">⚙️</span><span>Настройки</span><span class="li-arrow">›</span></button>
-          <button class="list-item" id="btnSupport"><span class="li-ico">💬</span><span>Поддержка</span><span class="li-arrow">›</span></button>
+          <button class="list-item" id="btnBoost" type="button"><span class="li-ico">🚀</span><span>Буст анкеты</span><span class="li-arrow">›</span></button>
+          <button class="list-item" id="btnSettings" type="button"><span class="li-ico">⚙️</span><span>Настройки</span><span class="li-arrow">›</span></button>
+          <button class="list-item" id="btnSupport" type="button"><span class="li-ico">💬</span><span>Поддержка</span><span class="li-arrow">›</span></button>
         </div>
 
         <div class="safety">
@@ -1208,38 +1121,32 @@ button{font-family:inherit}
           </ul>
         </div>
 
-        <div class="build" id="buildVer">Romantic Mini App · v1.5.0</div>
+        <div class="build" id="buildVer">Romantic Mini App · v1.6.1</div>
       </div>
     </section>
-
   </main>
 
   <nav class="tabbar" id="tabbar">
     <div class="lights" id="lights" aria-hidden="true"></div>
-
-    <button class="tab active" data-tab="search">
+    <button class="tab active" data-tab="search" type="button">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
       <span>Анкета</span>
     </button>
-
-    <button class="tab" data-tab="likes">
+    <button class="tab" data-tab="likes" type="button">
       <svg viewBox="0 0 24 24"><path d="M20.8 8.6a5 5 0 0 0-8.8-2.9A5 5 0 0 0 3.2 8.6c0 5 8.8 11.4 8.8 11.4s8.8-6.4 8.8-11.4z"/></svg>
       <span>Лайки</span>
       <i class="tab-badge" id="badgeLikes">0</i>
     </button>
-
-    <button class="tab" data-tab="random">
+    <button class="tab" data-tab="random" type="button">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.4-3.4"/></svg>
       <span>Поиск</span>
     </button>
-
-    <button class="tab" data-tab="chats">
+    <button class="tab" data-tab="chats" type="button">
       <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg>
       <span>Чаты</span>
       <i class="tab-badge" id="badgeChats">0</i>
     </button>
-
-    <button class="tab" data-tab="profile">
+    <button class="tab" data-tab="profile" type="button">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
       <span>Профиль</span>
     </button>
@@ -1255,28 +1162,15 @@ button{font-family:inherit}
 </div>
 
 <script>
-/* ============================================================
-   SUPABASE CONFIG (уже заполнено)
-   ============================================================ */
 const SUPABASE_CONFIG = {
   url: 'https://islkemqxbqphqgkeyfoa.supabase.co',
   anonKey: 'sb_publishable_lRZGkNJAeGlA8kgzXk1iTA_ggVaE25a',
   bucket: 'media'
 };
 
-const HAS_SUPABASE = !!(
-  window.supabase &&
-  SUPABASE_CONFIG.url &&
-  SUPABASE_CONFIG.anonKey
-);
+const HAS_SUPABASE = !!(window.supabase && SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey);
+const sb = HAS_SUPABASE ? window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey) : null;
 
-const sb = HAS_SUPABASE
-  ? window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey)
-  : null;
-
-/* ============================================================
-   0. TELEGRAM BRIDGE
-   ============================================================ */
 const tg = (() => {
   try {
     const w = window.Telegram && window.Telegram.WebApp;
@@ -1294,7 +1188,6 @@ const tg = (() => {
 })();
 
 const IS_TG = typeof tg.initData === 'string' && tg.initData.length > 0;
-
 try { tg.ready(); tg.expand(); } catch (e) {}
 try { tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (e) {}
 
@@ -1302,30 +1195,144 @@ function haptic(type = 'light'){
   try { tg.HapticFeedback.impactOccurred(type); } catch (e) {}
 }
 
+function isRealTgUser(){
+  return !!(tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id);
+}
+
 function getMyId(){
-  const tgId = tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id;
-  if (tgId) return String(tgId);
+  if (isRealTgUser()) return String(tg.initDataUnsafe.user.id);
   let localId = localStorage.getItem('romantic_local_uid');
-  if (!localId){
-    localId = 'demo_' + Math.random().toString(36).slice(2, 10);
+  if (!localId || !/^\d+$/.test(localId)){
+    localId = String(Math.floor(100000000 + Math.random() * 899999999));
     localStorage.setItem('romantic_local_uid', localId);
   }
   return localId;
 }
 
-function isRealTgUser(){
-  const tgId = tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id;
-  return !!tgId;
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+let toastTimer;
+function toast(text){
+  const t = $('#toast');
+  t.textContent = text;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
 }
 
-/* ============================================================
-   0.1 CLOUD / BACKEND LAYER
-   ============================================================ */
-async function notifyOnline(){
-  if (!HAS_SUPABASE || !isRealTgUser()) return;
+function escapeHTML(s){
+  if (s == null) return '';
+  return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+function escapeAttr(s){ return escapeHTML(s); }
+
+/* Только реальные пользователи из Supabase */
+const RANDOM_POOL = [];
+
+const GAMES = [
+  { id:'cs2', name:'CS2', icon:'🔫' }, { id:'valorant', name:'Valorant', icon:'🎯' },
+  { id:'dota2', name:'Dota 2', icon:'⚔️' }, { id:'lol', name:'League of Legends', icon:'🧙' },
+  { id:'pubg', name:'PUBG', icon:'🪂' }, { id:'apex', name:'Apex', icon:'🛡️' },
+  { id:'fortnite', name:'Fortnite', icon:'🏗️' }, { id:'overwatch', name:'Overwatch 2', icon:'🦾' },
+  { id:'r6s', name:'Rainbow Six', icon:'💣' }, { id:'cod', name:'Call of Duty', icon:'🎖️' },
+  { id:'warzone', name:'Warzone', icon:'🪖' }, { id:'tarkov', name:'Escape from Tarkov', icon:'🎒' },
+  { id:'rust', name:'Rust', icon:'⛏️' }, { id:'brawl', name:'Brawl Stars', icon:'⭐' },
+  { id:'mlbb', name:'Mobile Legends', icon:'🏆' }, { id:'standoff', name:'Standoff 2', icon:'🔥' },
+  { id:'gta5', name:'GTA 5', icon:'🚗' }, { id:'gtarp', name:'GTA RP', icon:'🚔' },
+  { id:'minecraft', name:'Minecraft', icon:'🧱' }, { id:'roblox', name:'Roblox', icon:'🟥' },
+  { id:'genshin', name:'Genshin Impact', icon:'🍃' }, { id:'hsr', name:'Honkai: Star Rail', icon:'🌌' }
+];
+const GAME_MAP = Object.fromEntries(GAMES.map(g => [g.id, g]));
+
+const INTERESTS = ['🎵 Музыка','🎬 Кино','📚 Книги','🎨 Рисование','📷 Фотография','🍳 Готовка','☕ Кофе','✈️ Путешествия','🏋️ Спорт','🐱 Кошки','🐶 Собаки','💻 Технологии'];
+const VIBE_OPTIONS = ['🎧 Меломан','🌙 Сова','☕ Кофеман','🕹️ Хардкор','🎬 Киноман','🏋️ Качалка','🎮 Casual','🌅 Жаворонок'];
+const PLATFORMS = [{ id:'pc', label:'ПК', icon:'🖥️' },{ id:'console', label:'Консоль', icon:'🎮' },{ id:'mobile', label:'Телефон', icon:'📱' },{ id:'any', label:'Везде', icon:'✨' }];
+const PLAY_TIMES = [{ id:'morning', label:'Утро', icon:'🌅' },{ id:'day', label:'День', icon:'☀️' },{ id:'evening', label:'Вечер', icon:'🌆' },{ id:'night', label:'Ночь', icon:'🌙' }];
+const PLAY_DAYS = [{ id:'mon', label:'Пн' },{ id:'tue', label:'Вт' },{ id:'wed', label:'Ср' },{ id:'thu', label:'Чт' },{ id:'fri', label:'Пт' },{ id:'sat', label:'Сб' },{ id:'sun', label:'Вс' }];
+const OCCUPATIONS = [{ id:'working', label:'Работаю', icon:'💼' },{ id:'studying', label:'Учусь', icon:'🎓' },{ id:'both', label:'Оба варианта', icon:'⚡' },{ id:'none', label:'Не работаю', icon:'😴' }];
+const LEVEL_TITLES = ['Новичок','Игрок','Тиммейт','Напарник','Ветеран','Легенда'];
+const POINTS = [{ label:'Ежедневный вход', value:1 },{ label:'Заполненный профиль', value:5 },{ label:'Лайк анкеты', value:1 },{ label:'Первое сообщение', value:2 }];
+const LIMITS = [{ label:'Лайков в день', value:'20 / 20' },{ label:'Суперлайков в день', value:'1 / 1' },{ label:'Мэтчей одновременно', value:'50' },{ label:'Буст анкеты', value:'недоступен' }];
+const LOGIN_DAYS = Array.from({ length: 30 }, (_, i) => i % 5 !== 3);
+
+const STORE_KEY = 'romantic_proto_v1';
+const DRAFT_KEY = 'romantic_reg_draft_v1';
+const CLEAN_KEY = 'romantic_clean_v2';
+const MAX_FILE_SIZE = 15 * 1024 * 1024;
+const MAX_PHOTOS = 9;
+const mediaUrls = new Map();
+
+const state = {
+  screen: 'search',
+  winter: true,
+  registered: false,
+  settings: { winter: true, notify: true, visible: true, theme: 'system', themeCustom: { accent: '#db2777', mode: 'dark' } },
+  profile: null,
+  incomingLikes: [],
+  myLikes: [],
+  likesTab: 'incoming',
+  randomIndex: 0,
+  randomBusy: false,
+  chatQuery: '',
+  chats: {},
+  activeChat: null,
+  regStep: 0,
+  editMode: false,
+  reg: {
+    name: '', age: '', gender: '', mode: '', city: '',
+    occupation: '', workSchedule: '', games: [], platform: '',
+    playTimes: [], playDays: [], interests: [], vibes: [], photos: [],
+    status: '', about: ''
+  }
+};
+
+function saveDraft(){
   try {
-    const uid = Number(tg.initDataUnsafe.user.id);
-    await sb.from('profiles').update({ updated_at: new Date().toISOString() }).eq('id', uid);
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({ step: state.regStep, editMode: state.editMode, reg: state.reg }));
+  } catch (e) {}
+}
+function clearDraft(){
+  try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+}
+
+function persistLocalOnly(){
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      profile: state.profile,
+      winter: state.winter,
+      settings: state.settings,
+      myLikes: state.myLikes,
+      chats: state.chats,
+      registered: state.registered
+    }));
+  } catch (e) {}
+}
+
+async function persist(){
+  persistLocalOnly();
+  return await saveMyProfileToCloud();
+}
+
+function load(){
+  try {
+    if (!localStorage.getItem(CLEAN_KEY)){
+      localStorage.removeItem(STORE_KEY);
+      localStorage.setItem(CLEAN_KEY, '1');
+      return;
+    }
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (d.profile) state.profile = d.profile;
+    if (d.settings) state.settings = Object.assign({}, state.settings, d.settings);
+    if (typeof d.winter === 'boolean') state.winter = d.winter;
+    if (Array.isArray(d.myLikes)) state.myLikes = d.myLikes.filter(p => p && !String(p.id).startsWith('demo_'));
+    if (d.chats && typeof d.chats === 'object'){
+      state.chats = {};
+      Object.entries(d.chats).forEach(([k, v]) => { if (!String(k).startsWith('demo_')) state.chats[k] = v; });
+    }
+    if (typeof d.registered === 'boolean') state.registered = d.registered;
   } catch (e) {}
 }
 
@@ -1341,9 +1348,7 @@ function rowToProfile(d){
     workSchedule: d.work_schedule || '',
     games: Array.isArray(d.games) ? d.games : [],
     platform: d.platform || '',
-    customPlatform: d.custom_platform || '',
     playTimes: Array.isArray(d.play_times) ? d.play_times : [],
-    customPlayTime: d.custom_play_time || '',
     playDays: Array.isArray(d.play_days) ? d.play_days : [],
     interests: Array.isArray(d.interests) ? d.interests : [],
     vibes: Array.isArray(d.vibes) ? d.vibes : [],
@@ -1357,10 +1362,9 @@ function rowToProfile(d){
 }
 
 function profileToRow(p){
-  const rawId = getMyId();
-  const numId = Number(rawId);
+  const numId = Number(getMyId());
   return {
-    id: Number.isFinite(numId) ? numId : Math.floor(Math.random() * 1e12),
+    id: Number.isFinite(numId) ? numId : Date.now(),
     name: p.name || '',
     age: Number(p.age) || null,
     gender: p.gender || 'f',
@@ -1370,9 +1374,7 @@ function profileToRow(p){
     work_schedule: p.workSchedule || '',
     games: p.games || [],
     platform: p.platform || '',
-    custom_platform: p.customPlatform || '',
     play_times: p.playTimes || [],
-    custom_play_time: p.customPlayTime || '',
     play_days: p.playDays || [],
     interests: p.interests || [],
     vibes: p.vibes || [],
@@ -1393,19 +1395,25 @@ async function loadMyProfileFromCloud(){
     const { data, error } = await sb.from('profiles').select('*').eq('id', uid).maybeSingle();
     if (error || !data) return null;
     return rowToProfile(data);
-  } catch (e) {
-    return null;
-  }
+  } catch (e) { return null; }
 }
 
 async function saveMyProfileToCloud(){
-  if (!HAS_SUPABASE || !state.profile) return;
-  if (!isRealTgUser() && !localStorage.getItem('romantic_force_cloud')) return;
+  if (!HAS_SUPABASE || !state.profile) return false;
+  if (!isRealTgUser() && !localStorage.getItem('romantic_force_cloud')) return true;
   try {
     const row = profileToRow(state.profile);
-    await sb.from('profiles').upsert(row);
+    const { error } = await sb.from('profiles').upsert(row, { onConflict: 'id' });
+    if (error){
+      console.error('Supabase upsert error:', error);
+      toast('Ошибка облака: ' + error.message);
+      return false;
+    }
+    return true;
   } catch (e) {
-    console.warn('Supabase save error', e);
+    console.error('Supabase upsert exception:', e);
+    toast('Ошибка сети при сохранении');
+    return false;
   }
 }
 
@@ -1413,26 +1421,16 @@ async function fetchOtherProfilesFromCloud(){
   if (!HAS_SUPABASE || !isRealTgUser()) return [];
   try {
     const uid = Number(tg.initDataUnsafe.user.id);
-    const { data, error } = await sb
-      .from('profiles')
-      .select('*')
-      .neq('id', uid)
-      .order('updated_at', { ascending: false })
-      .limit(100);
+    const { data, error } = await sb.from('profiles').select('*').neq('id', uid).order('updated_at', { ascending: false }).limit(100);
     if (error || !data) return [];
     return data.map(rowToProfile);
-  } catch (e) {
-    return [];
-  }
+  } catch (e) { return []; }
 }
 
 async function pushLikeToCloud(toId){
   if (!HAS_SUPABASE || !isRealTgUser()) return;
-  const fromNum = Number(tg.initDataUnsafe.user.id);
-  const toNum = Number(toId);
-  if (!Number.isFinite(fromNum) || !Number.isFinite(toNum)) return;
   try {
-    await sb.from('likes').upsert({ from_id: fromNum, to_id: toNum });
+    await sb.from('likes').upsert({ from_id: Number(tg.initDataUnsafe.user.id), to_id: Number(toId) }, { onConflict: 'from_id,to_id' });
   } catch (e) {}
 }
 
@@ -1441,147 +1439,68 @@ async function fetchLikesFromCloud(){
   const myNum = Number(tg.initDataUnsafe.user.id);
   try {
     const [inRes, outRes] = await Promise.all([
-      sb.from('likes').select('from_id, profiles(*)').eq('to_id', myNum),
-      sb.from('likes').select('to_id, profiles(*)').eq('from_id', myNum)
+      sb.from('likes').select('from_id').eq('to_id', myNum),
+      sb.from('likes').select('to_id').eq('from_id', myNum)
     ]);
-
-    const incoming = [];
-    if (inRes.data){
-      inRes.data.forEach(item => {
-        const prof = Array.isArray(item.profiles) ? item.profiles[0] : item.profiles;
-        if (prof) incoming.push(rowToProfile(prof));
-      });
-    }
-    const outgoing = [];
-    if (outRes.data){
-      outRes.data.forEach(item => {
-        const prof = Array.isArray(item.profiles) ? item.profiles[0] : item.profiles;
-        if (prof) outgoing.push(rowToProfile(prof));
-      });
-    }
-    return { incoming, outgoing };
-  } catch (e) {
-    return { incoming: [], outgoing: [] };
-  }
+    const inIds = (inRes.data || []).map(x => x.from_id).filter(Boolean);
+    const outIds = (outRes.data || []).map(x => x.to_id).filter(Boolean);
+    const allIds = Array.from(new Set([...inIds, ...outIds]));
+    if (!allIds.length) return { incoming: [], outgoing: [] };
+    const { data: profs } = await sb.from('profiles').select('*').in('id', allIds);
+    const map = new Map((profs || []).map(p => [String(p.id), rowToProfile(p)]));
+    return {
+      incoming: inIds.map(id => map.get(String(id))).filter(Boolean),
+      outgoing: outIds.map(id => map.get(String(id))).filter(Boolean)
+    };
+  } catch (e) { return { incoming: [], outgoing: [] }; }
 }
 
-function getChatId(a, b){
-  return [String(a), String(b)].sort().join('_');
-}
+function getChatId(a, b){ return [String(a), String(b)].sort().join('_'); }
 
 async function fetchMessagesFromCloud(peerId){
   if (!HAS_SUPABASE || !isRealTgUser()) return [];
   const myNum = Number(tg.initDataUnsafe.user.id);
-  const peerNum = Number(peerId);
-  if (!Number.isFinite(peerNum)) return [];
-  const chatId = getChatId(myNum, peerNum);
+  const chatId = getChatId(myNum, Number(peerId));
   try {
-    const { data, error } = await sb
-      .from('messages')
-      .select('*')
-      .eq('chat_id', chatId)
-      .order('created_at', { ascending: true })
-      .limit(200);
-    if (error || !data) return [];
-    return data.map(m => ({
-      from: Number(m.from_id) === myNum ? 'me' : 'bot',
-      text: m.text
-    }));
-  } catch (e) {
-    return [];
-  }
+    const { data } = await sb.from('messages').select('*').eq('chat_id', chatId).order('created_at', { ascending: true }).limit(200);
+    return (data || []).map(m => ({ from: Number(m.from_id) === myNum ? 'me' : 'bot', text: m.text }));
+  } catch (e) { return []; }
 }
 
 async function sendMessageToCloud(peerId, text){
   if (!HAS_SUPABASE || !isRealTgUser()) return;
   const myNum = Number(tg.initDataUnsafe.user.id);
-  const peerNum = Number(peerId);
-  if (!Number.isFinite(peerNum)) return;
-  const chatId = getChatId(myNum, peerNum);
   try {
-    await sb.from('messages').insert({
-      chat_id: chatId,
-      from_id: myNum,
-      to_id: peerNum,
-      text
-    });
+    await sb.from('messages').insert({ chat_id: getChatId(myNum, Number(peerId)), from_id: myNum, to_id: Number(peerId), text });
   } catch (e) {}
 }
 
-/* ============================================================
-   0.2 MEDIA STORAGE
-   ============================================================ */
-const MEDIA_DB = 'romantic_media_v1';
-const MEDIA_STORE = 'media';
-const MAX_FILE_SIZE = 15 * 1024 * 1024;
-const MAX_PHOTOS = 9;
-const mediaUrls = new Map();
-
-let mediaDBPromise = null;
-function openMediaDB(){
-  if (mediaDBPromise) return mediaDBPromise;
-  mediaDBPromise = new Promise((resolve, reject) => {
-    if (!('indexedDB' in window)){ reject(new Error('no IDB')); return; }
-    const req = indexedDB.open(MEDIA_DB, 1);
-    req.onupgradeneeded = () => {
-      const db = req.result;
-      if (!db.objectStoreNames.contains(MEDIA_STORE)){
-        db.createObjectStore(MEDIA_STORE);
-      }
-    };
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
-  });
-  return mediaDBPromise;
+async function notifyOnline(){
+  if (!HAS_SUPABASE || !isRealTgUser()) return;
+  try {
+    await sb.from('profiles').update({ updated_at: new Date().toISOString() }).eq('id', Number(tg.initDataUnsafe.user.id));
+  } catch (e) {}
 }
 
-async function idbPut(id, blob){
-  const db = await openMediaDB();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(MEDIA_STORE, 'readwrite');
-    tx.objectStore(MEDIA_STORE).put(blob, id);
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-  });
-}
-async function idbGet(id){
-  const db = await openMediaDB();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(MEDIA_STORE, 'readonly');
-    const req = tx.objectStore(MEDIA_STORE).get(id);
-    req.onsuccess = () => resolve(req.result || null);
-    req.onerror = () => reject(req.error);
-  });
-}
-async function idbDel(id){
-  const db = await openMediaDB();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(MEDIA_STORE, 'readwrite');
-    tx.objectStore(MEDIA_STORE).delete(id);
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-  });
-}
-
-function compressImage(file, maxSide = 1600, quality = 0.82){
+function compressImage(file, maxSide = 1400, quality = 0.8){
   return new Promise((resolve) => {
     const img = new Image();
     const url = URL.createObjectURL(file);
+    const timer = setTimeout(() => { URL.revokeObjectURL(url); resolve(file); }, 4000);
     img.onload = () => {
+      clearTimeout(timer);
       URL.revokeObjectURL(url);
       let w = img.width, h = img.height;
       if (Math.max(w, h) > maxSide){
         const k = maxSide / Math.max(w, h);
-        w = Math.round(w * k);
-        h = Math.round(h * k);
+        w = Math.round(w * k); h = Math.round(h * k);
       }
       const c = document.createElement('canvas');
       c.width = w; c.height = h;
-      const ctx = c.getContext('2d');
-      ctx.drawImage(img, 0, 0, w, h);
-      c.toBlob((blob) => resolve(blob || file), 'image/jpeg', quality);
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      c.toBlob(b => resolve(b || file), 'image/jpeg', quality);
     };
-    img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+    img.onerror = () => { clearTimeout(timer); URL.revokeObjectURL(url); resolve(file); };
     img.src = url;
   });
 }
@@ -1590,12 +1509,12 @@ async function addMediaFile(file){
   if (!file) return null;
   if (file.size > MAX_FILE_SIZE){ toast('Файл больше 15 МБ'); return null; }
   const isVideo = file.type.startsWith('video/');
-  const isImage = file.type.startsWith('image/');
+  const isImage = file.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(file.name || '');
   if (!isVideo && !isImage){ toast('Можно только фото или видео'); return null; }
 
   let blob = file;
-  if (isImage && file.size > 1024 * 1024){
-    try { blob = await compressImage(file); } catch (e) { blob = file; }
+  if (isImage && file.size > 900 * 1024){
+    blob = await compressImage(file);
   }
 
   const mediaId = 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
@@ -1605,2048 +1524,460 @@ async function addMediaFile(file){
   if (HAS_SUPABASE){
     try {
       const path = `photos/${mediaId}.${ext}`;
-      const { error } = await sb.storage
-        .from(SUPABASE_CONFIG.bucket)
-        .upload(path, blob, {
-          contentType: isVideo ? 'video/mp4' : 'image/jpeg',
-          upsert: false
-        });
+      const { error } = await sb.storage.from(SUPABASE_CONFIG.bucket).upload(path, blob, {
+        contentType: isVideo ? 'video/mp4' : 'image/jpeg',
+        upsert: false
+      });
       if (!error){
         const { data } = sb.storage.from(SUPABASE_CONFIG.bucket).getPublicUrl(path);
-        const publicUrl = data && data.publicUrl;
-        if (publicUrl){
-          return { mediaId, kind, url: publicUrl };
-        }
-      } else {
-        console.warn('Storage upload error:', error);
+        if (data && data.publicUrl) return { mediaId, kind, url: data.publicUrl };
       }
-    } catch (e) {
-      console.warn('Storage upload exception:', e);
-    }
-  }
-
-  try { await idbPut(mediaId, blob); }
-  catch (e){ toast('Не удалось сохранить файл'); return null; }
-  mediaUrls.set(mediaId, URL.createObjectURL(blob));
-  return { mediaId, kind };
-}
-
-async function deleteMediaFile(mediaId){
-  if (!mediaId) return;
-  try { await idbDel(mediaId); } catch (e) {}
-  const url = mediaUrls.get(mediaId);
-  if (url){ try { URL.revokeObjectURL(url); } catch (e) {} mediaUrls.delete(mediaId); }
-}
-
-async function preloadAllMedia(){
-  const ids = new Set();
-  const collect = (photos) => {
-    (photos || []).forEach(ph => {
-      if (ph && ph.mediaId && !ph.url) ids.add(ph.mediaId);
-    });
-  };
-  if (state.profile) collect(state.profile.photos);
-  for (const id of ids){
-    if (mediaUrls.has(id)) continue;
-    try {
-      const blob = await idbGet(id);
-      if (blob) mediaUrls.set(id, URL.createObjectURL(blob));
     } catch (e) {}
   }
+
+  const localUrl = URL.createObjectURL(blob);
+  mediaUrls.set(mediaId, localUrl);
+  return { mediaId, kind, url: localUrl };
 }
 
 function resolvePhoto(photo){
   if (!photo || photo.kind === 'gradient' || !photo.kind){
-    return {
-      isGradient: true,
-      bg: (photo && photo.grad) || 'linear-gradient(135deg,#7c3aed,#db2777)',
-      emoji: (photo && photo.emoji) || '💜'
-    };
+    return { isGradient: true, bg: (photo && photo.grad) || 'linear-gradient(135deg,#7c3aed,#db2777)', emoji: (photo && photo.emoji) || '💜' };
   }
   const url = photo.url || mediaUrls.get(photo.mediaId);
-  if (!url) return { isGradient: true, bg: '#1a1625', emoji: '⏳' };
+  if (!url) return { isGradient: true, bg: '#1a1625', emoji: '📷' };
   return { isGradient: false, url, kind: photo.kind };
 }
-
 function photoInnerHTML(photo){
   const r = resolvePhoto(photo);
   if (r.isGradient) return `<span class="photo-emoji">${escapeHTML(r.emoji)}</span>`;
   if (r.kind === 'video') return `<video src="${escapeAttr(r.url)}" muted playsinline loop autoplay></video>`;
   return `<img src="${escapeAttr(r.url)}" alt="">`;
 }
-
 function photoBg(photo){
   const r = resolvePhoto(photo);
   return r.isGradient ? r.bg : '#000';
 }
 
-/* ============================================================
-   0.3 THEMES
-   ============================================================ */
-const THEME_VAR_NAMES = [
-  '--bg','--surface','--surface-2','--surface-3',
-  '--border','--border-2','--text','--dim','--mute',
-  '--purple','--purple-l','--pink','--pink-d',
-  '--grad-purple','--grad-pink'
-];
-
-const PRESET_THEMES = {
-  system: {
-    name: 'Системная',
-    desc: 'Как в Telegram',
-    preview: ['#0b0810', '#191424', '#7c3aed']
-  },
-  dark: {
-    name: 'Тёмная',
-    desc: 'Классика',
-    preview: ['#0b0810', '#191424', '#db2777'],
-    vars: {
-      '--bg': '#0b0810',
-      '--surface': '#191424',
-      '--surface-2': '#221a30',
-      '--surface-3': '#2b2140',
-      '--border': 'rgba(255,255,255,.07)',
-      '--border-2': 'rgba(255,255,255,.13)',
-      '--text': '#f5f2fa',
-      '--dim': '#a79fb8',
-      '--mute': '#6e6580',
-      '--purple': '#7c3aed',
-      '--purple-l': '#9333ea',
-      '--pink': '#db2777',
-      '--pink-d': '#be185d',
-      '--grad-purple': 'linear-gradient(135deg, #7c3aed 0%, #9333ea 100%)',
-      '--grad-pink': 'linear-gradient(135deg, #db2777 0%, #be185d 100%)'
-    }
-  },
-  light: {
-    name: 'Светлая',
-    desc: 'Дневная',
-    preview: ['#f7f5fa', '#ffffff', '#7c3aed'],
-    vars: {
-      '--bg': '#f7f5fa',
-      '--surface': '#ffffff',
-      '--surface-2': '#f1eef7',
-      '--surface-3': '#e8e3f0',
-      '--border': 'rgba(30,15,60,.08)',
-      '--border-2': 'rgba(30,15,60,.16)',
-      '--text': '#1a1226',
-      '--dim': '#5a4c70',
-      '--mute': '#958ba8',
-      '--purple': '#7c3aed',
-      '--purple-l': '#9333ea',
-      '--pink': '#db2777',
-      '--pink-d': '#be185d',
-      '--grad-purple': 'linear-gradient(135deg, #7c3aed 0%, #9333ea 100%)',
-      '--grad-pink': 'linear-gradient(135deg, #db2777 0%, #be185d 100%)'
-    }
-  },
-  sunset: {
-    name: 'Закат',
-    desc: 'Тёплые тона',
-    preview: ['#1a0d0a', '#2a1610', '#f97316'],
-    vars: {
-      '--bg': '#1a0d0a',
-      '--surface': '#2a1610',
-      '--surface-2': '#3a1e14',
-      '--surface-3': '#4a2819',
-      '--border': 'rgba(255,200,150,.09)',
-      '--border-2': 'rgba(255,200,150,.16)',
-      '--text': '#fff5eb',
-      '--dim': '#d4a885',
-      '--mute': '#8a6a52',
-      '--purple': '#f97316',
-      '--purple-l': '#fb923c',
-      '--pink': '#ec4899',
-      '--pink-d': '#be185d',
-      '--grad-purple': 'linear-gradient(135deg, #f97316 0%, #fb923c 100%)',
-      '--grad-pink': 'linear-gradient(135deg, #ec4899 0%, #be185d 100%)'
-    }
-  },
-  ocean: {
-    name: 'Океан',
-    desc: 'Холодные',
-    preview: ['#071019', '#0f1f2e', '#0ea5e9'],
-    vars: {
-      '--bg': '#071019',
-      '--surface': '#0f1f2e',
-      '--surface-2': '#152a3d',
-      '--surface-3': '#1c354d',
-      '--border': 'rgba(150,220,255,.08)',
-      '--border-2': 'rgba(150,220,255,.16)',
-      '--text': '#e6f4fc',
-      '--dim': '#8ab5d0',
-      '--mute': '#5a7a92',
-      '--purple': '#0ea5e9',
-      '--purple-l': '#38bdf8',
-      '--pink': '#a855f7',
-      '--pink-d': '#7c3aed',
-      '--grad-purple': 'linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%)',
-      '--grad-pink': 'linear-gradient(135deg, #a855f7 0%, #7c3aed 100%)'
-    }
-  },
-  forest: {
-    name: 'Лес',
-    desc: 'Зелёный',
-    preview: ['#0a1410', '#122019', '#10b981'],
-    vars: {
-      '--bg': '#0a1410',
-      '--surface': '#122019',
-      '--surface-2': '#1a2e24',
-      '--surface-3': '#233d2f',
-      '--border': 'rgba(150,255,200,.08)',
-      '--border-2': 'rgba(150,255,200,.16)',
-      '--text': '#ecfdf5',
-      '--dim': '#8ab5a0',
-      '--mute': '#5a7a68',
-      '--purple': '#10b981',
-      '--purple-l': '#34d399',
-      '--pink': '#ec4899',
-      '--pink-d': '#be185d',
-      '--grad-purple': 'linear-gradient(135deg, #10b981 0%, #34d399 100%)',
-      '--grad-pink': 'linear-gradient(135deg, #ec4899 0%, #be185d 100%)'
-    }
-  },
-  rose: {
-    name: 'Роза',
-    desc: 'Нежная',
-    preview: ['#1a0a14', '#2b1522', '#ec4899'],
-    vars: {
-      '--bg': '#1a0a14',
-      '--surface': '#2b1522',
-      '--surface-2': '#3d1f31',
-      '--surface-3': '#4f2a40',
-      '--border': 'rgba(255,180,220,.09)',
-      '--border-2': 'rgba(255,180,220,.17)',
-      '--text': '#fff0f8',
-      '--dim': '#d4a0bd',
-      '--mute': '#8a6a7d',
-      '--purple': '#ec4899',
-      '--purple-l': '#f472b6',
-      '--pink': '#a855f7',
-      '--pink-d': '#7c3aed',
-      '--grad-purple': 'linear-gradient(135deg, #ec4899 0%, #f472b6 100%)',
-      '--grad-pink': 'linear-gradient(135deg, #a855f7 0%, #7c3aed 100%)'
-    }
-  }
-};
-
-function hexToHsl(hex){
-  hex = String(hex || '').replace('#', '');
-  if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
-  if (hex.length !== 6) return { h: 280, s: 60, l: 50 };
-  const r = parseInt(hex.slice(0,2), 16) / 255;
-  const g = parseInt(hex.slice(2,4), 16) / 255;
-  const b = parseInt(hex.slice(4,6), 16) / 255;
-  const max = Math.max(r,g,b), min = Math.min(r,g,b);
-  let h = 0, s = 0, l = (max + min) / 2;
-  if (max !== min){
-    const d = max - min;
-    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-    switch (max){
-      case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-      case g: h = (b - r) / d + 2; break;
-      case b: h = (r - g) / d + 4; break;
-    }
-    h *= 60;
-  }
-  return { h, s: s * 100, l: l * 100 };
-}
-
-function hslToHex(h, s, l){
-  h = ((h % 360) + 360) % 360;
-  s = Math.max(0, Math.min(100, s)) / 100;
-  l = Math.max(0, Math.min(100, l)) / 100;
-  const c = (1 - Math.abs(2*l - 1)) * s;
-  const x = c * (1 - Math.abs(((h/60) % 2) - 1));
-  const m = l - c/2;
-  let r, g, b;
-  if (h < 60) [r,g,b] = [c, x, 0];
-  else if (h < 120) [r,g,b] = [x, c, 0];
-  else if (h < 180) [r,g,b] = [0, c, x];
-  else if (h < 240) [r,g,b] = [0, x, c];
-  else if (h < 300) [r,g,b] = [x, 0, c];
-  else [r,g,b] = [c, 0, x];
-  const R = Math.round((r+m) * 255).toString(16).padStart(2, '0');
-  const G = Math.round((g+m) * 255).toString(16).padStart(2, '0');
-  const B = Math.round((b+m) * 255).toString(16).padStart(2, '0');
-  return `#${R}${G}${B}`;
-}
-
-function isLightColor(hex){
-  const hsl = hexToHsl(hex);
-  return hsl.l > 50;
-}
-
-function makeCustomThemeVars(accent, mode){
-  const a = hexToHsl(accent);
-  const purple = accent;
-  const purpleL = hslToHex(a.h + 10, Math.min(100, a.s + 5), Math.min(75, a.l + 8));
-  const pinkH = a.h + 40;
-  const pink = hslToHex(pinkH, Math.min(100, a.s), a.l);
-  const pinkD = hslToHex(pinkH, Math.min(100, a.s), Math.max(30, a.l - 15));
-
-  const base = mode === 'light' ? {
-    '--bg': '#f7f5fa',
-    '--surface': '#ffffff',
-    '--surface-2': '#f0edf5',
-    '--surface-3': '#e6e2ef',
-    '--border': 'rgba(30,15,60,.08)',
-    '--border-2': 'rgba(30,15,60,.16)',
-    '--text': '#1a1226',
-    '--dim': '#5a4c70',
-    '--mute': '#958ba8'
-  } : {
-    '--bg': '#0b0810',
-    '--surface': '#191424',
-    '--surface-2': '#221a30',
-    '--surface-3': '#2b2140',
-    '--border': 'rgba(255,255,255,.07)',
-    '--border-2': 'rgba(255,255,255,.13)',
-    '--text': '#f5f2fa',
-    '--dim': '#a79fb8',
-    '--mute': '#6e6580'
-  };
-
-  return Object.assign({}, base, {
-    '--purple': purple,
-    '--purple-l': purpleL,
-    '--pink': pink,
-    '--pink-d': pinkD,
-    '--grad-purple': `linear-gradient(135deg, ${purple} 0%, ${purpleL} 100%)`,
-    '--grad-pink': `linear-gradient(135deg, ${pink} 0%, ${pinkD} 100%)`
-  });
-}
-
-function clearThemeVars(){
-  const r = document.documentElement.style;
-  THEME_VAR_NAMES.forEach(v => r.removeProperty(v));
-}
-
-function applyPresetVars(vars){
-  const r = document.documentElement.style;
-  Object.entries(vars).forEach(([k, v]) => r.setProperty(k, v));
-}
-
 function applyThemeById(themeId){
-  clearThemeVars();
-
   if (!themeId || themeId === 'system'){
     if (IS_TG && tg.themeParams && tg.themeParams.bg_color){
-      const isLight = isLightColor(tg.themeParams.bg_color);
-      const presetId = isLight ? 'light' : 'dark';
-      const preset = PRESET_THEMES[presetId];
-      if (preset && preset.vars) applyPresetVars(preset.vars);
-      const r = document.documentElement.style;
-      if (tg.themeParams.bg_color)     r.setProperty('--bg', tg.themeParams.bg_color);
-      if (tg.themeParams.text_color)   r.setProperty('--text', tg.themeParams.text_color);
-      if (tg.themeParams.hint_color)   r.setProperty('--dim', tg.themeParams.hint_color);
-      if (tg.themeParams.secondary_bg_color) r.setProperty('--surface', tg.themeParams.secondary_bg_color);
+      document.documentElement.style.setProperty('--bg', tg.themeParams.bg_color);
     }
-    return;
   }
-
-  if (themeId === 'custom'){
-    const cur = (state.settings && state.settings.themeCustom) || { accent: '#db2777', mode: 'dark' };
-    const vars = makeCustomThemeVars(cur.accent, cur.mode);
-    applyPresetVars(vars);
-    return;
-  }
-
-  const t = PRESET_THEMES[themeId];
-  if (t && t.vars) applyPresetVars(t.vars);
 }
 
-try {
-  if (IS_TG && typeof tg.onEvent === 'function'){
-    tg.onEvent('themeChanged', () => {
-      if (state.settings.theme === 'system') applyThemeById('system');
-    });
-  }
-} catch (e) {}
-
-/* ============================================================
-   1. HELPERS
-   ============================================================ */
-const $  = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-
-let toastTimer;
-function toast(text){
-  const t = $('#toast');
-  t.textContent = text;
-  t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 1900);
-}
-
-function escapeHTML(s){
-  if (s == null) return '';
-  return String(s).replace(/[&<>"']/g, c => (
-    { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]
-  ));
-}
-function escapeAttr(s){
-  if (s == null) return '';
-  return String(s)
-    .replace(/&/g, '&amp;')
-    .replace(/"/g, '&quot;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-}
-
-/* ============================================================
-   2. DATA
-   ============================================================ */
-const GAMES = [
-  { id:'cs2',        name:'CS2',                 icon:'🔫' },
-  { id:'valorant',   name:'Valorant',            icon:'🎯' },
-  { id:'dota2',      name:'Dota 2',              icon:'⚔️' },
-  { id:'lol',        name:'League of Legends',   icon:'🧙' },
-  { id:'pubg',       name:'PUBG',                icon:'🪂' },
-  { id:'apex',       name:'Apex',                icon:'🛡️' },
-  { id:'fortnite',   name:'Fortnite',            icon:'🏗️' },
-  { id:'overwatch',  name:'Overwatch 2',         icon:'🦾' },
-  { id:'r6s',        name:'Rainbow Six',         icon:'💣' },
-  { id:'cod',        name:'Call of Duty',        icon:'🎖️' },
-  { id:'warzone',    name:'Warzone',             icon:'🪖' },
-  { id:'tarkov',     name:'Escape from Tarkov',  icon:'🎒' },
-  { id:'rust',       name:'Rust',                icon:'⛏️' },
-  { id:'brawl',      name:'Brawl Stars',         icon:'⭐' },
-  { id:'mlbb',       name:'Mobile Legends',      icon:'🏆' },
-  { id:'standoff',   name:'Standoff 2',          icon:'🔥' },
-  { id:'freefire',   name:'Free Fire',           icon:'🧨' },
-  { id:'tf2',        name:'Team Fortress 2',     icon:'🎩' },
-  { id:'gta5',       name:'GTA 5',               icon:'🚗' },
-  { id:'gtarp',      name:'GTA RP',              icon:'🚔' },
-  { id:'cyberpunk',  name:'Cyberpunk 2077',      icon:'🌃' },
-  { id:'eldenring',  name:'Elden Ring',          icon:'🗡️' },
-  { id:'wow',        name:'World of Warcraft',   icon:'🐉' },
-  { id:'minecraft',  name:'Minecraft',           icon:'🧱' },
-  { id:'roblox',     name:'Roblox',              icon:'🟥' },
-  { id:'terraria',   name:'Terraria',            icon:'🌳' },
-  { id:'valheim',    name:'Valheim',             icon:'🛶' },
-  { id:'palworld',   name:'Palworld',            icon:'🐣' },
-  { id:'subnautica', name:'Subnautica',          icon:'🌊' },
-  { id:'sons',       name:'Sons of the Forest',  icon:'🌲' },
-  { id:'dst',        name:"Don't Starve Together", icon:'🏕️' },
-  { id:'stardew',    name:'Stardew Valley',      icon:'🌾' },
-  { id:'sims4',      name:'The Sims 4',          icon:'🏠' },
-  { id:'phasmo',     name:'Phasmophobia',        icon:'👻' },
-  { id:'lethal',     name:'Lethal Company',      icon:'📦' },
-  { id:'repo',       name:'R.E.P.O.',            icon:'🤖' },
-  { id:'helldivers', name:'Helldivers 2',        icon:'💀' },
-  { id:'peak',       name:'PEAK',                icon:'⛰️' },
-  { id:'l4d2',       name:'Left 4 Dead 2',       icon:'🧟' },
-  { id:'dbd',        name:'Dead by Daylight',    icon:'🔪' },
-  { id:'ittakestwo', name:'It Takes Two',        icon:'💑' },
-  { id:'overcooked', name:'Overcooked! 2',       icon:'🍳' },
-  { id:'amongus',    name:'Among Us',            icon:'👨‍🚀' },
-  { id:'fallguys',   name:'Fall Guys',           icon:'🫧' },
-  { id:'rocket',     name:'Rocket League',       icon:'⚽' },
-  { id:'fc25',       name:'EA FC 25',            icon:'🥅' },
-  { id:'forza',      name:'Forza Horizon',       icon:'🏎️' },
-  { id:'beamng',     name:'BeamNG.drive',        icon:'🚙' },
-  { id:'osu',        name:'osu!',                icon:'🎵' },
-  { id:'hearthstone',name:'Hearthstone',         icon:'🃏' },
-  { id:'genshin',    name:'Genshin Impact',      icon:'🍃' },
-  { id:'hsr',        name:'Honkai: Star Rail',   icon:'🌌' }
-];
-const GAME_MAP = Object.fromEntries(GAMES.map(g => [g.id, g]));
-
-const INTERESTS = [
-  '🎵 Музыка', '🎬 Кино', '📚 Книги', '🎨 Рисование', '📷 Фотография',
-  '🍳 Готовка', '🍕 Еда', '☕ Кофе', '🍷 Вино', '🍺 Пиво',
-  '✈️ Путешествия', '🏔️ Горы', '🏖️ Море', '🏕️ Кемпинг', '🚴 Велосипед',
-  '🏋️ Спорт', '⚽ Футбол', '🏀 Баскетбол', '🎾 Теннис', '🥊 Бокс',
-  '🧘 Йога', '🏃 Бег', '🐶 Собаки', '🐱 Кошки', '🌱 Растения',
-  '💻 Технологии', '📱 Гаджеты', '🎭 Театр', '🎤 Караоке', '💃 Танцы',
-  '🎲 Настолки', '🧩 Головоломки'
-];
-
-const VIBE_OPTIONS = [
-  '🎧 Меломан', '🌙 Сова', '☕ Кофеман', '🕹️ Хардкор',
-  '🎬 Киноман', '🎨 Арт', '📚 Книги', '🏋️ Качалка',
-  '🍕 Фуди', '🏆 Соревновательный', '🎮 Casual', '🌅 Жаворонок'
-];
-
-const PLATFORMS = [
-  { id:'pc',      label:'Дома, ПК',           icon:'🖥️' },
-  { id:'console', label:'Консоль',             icon:'🎮' },
-  { id:'mobile',  label:'Телефон',             icon:'📱' },
-  { id:'any',     label:'Везде по чуть-чуть',  icon:'✨' }
-];
-
-const PLAY_TIMES = [
-  { id:'morning', label:'Утро',  icon:'🌅' },
-  { id:'day',     label:'День',  icon:'☀️' },
-  { id:'evening', label:'Вечер', icon:'🌆' },
-  { id:'night',   label:'Ночь',  icon:'🌙' }
-];
-
-const PLAY_DAYS = [
-  { id:'mon', label:'Пн' },
-  { id:'tue', label:'Вт' },
-  { id:'wed', label:'Ср' },
-  { id:'thu', label:'Чт' },
-  { id:'fri', label:'Пт' },
-  { id:'sat', label:'Сб' },
-  { id:'sun', label:'Вс' }
-];
-
-const OCCUPATIONS = [
-  { id:'working',  label:'Работаю',        icon:'💼' },
-  { id:'studying', label:'Учусь',          icon:'🎓' },
-  { id:'both',     label:'Работаю/учусь',  icon:'⚡' },
-  { id:'none',     label:'Не работаю',     icon:'😴' }
-];
-
-function schedulePlaceholder(occ){
-  if (occ === 'studying') return 'Например: пары утром';
-  if (occ === 'both')     return 'Например: работа 9–18 + учёба вечером';
-  return 'Например: 5/2, удалёнка, сменный';
-}
-
-const DEMO_PROFILES = [
-  {
-    id: 'demo_alice',
-    name: 'Алиса', age: 21, gender: 'f', mode: 'gamer',
-    city: 'Москва', occupation: 'studying', workSchedule: 'Пары утром',
-    games: ['valorant','minecraft','stardew','ittakestwo'],
-    platform: 'pc', customPlatform: '', playTimes: ['evening','night'], customPlayTime: '', playDays: ['mon','tue','wed','thu','fri'],
-    interests: ['🎵 Музыка','☕ Кофе','🎬 Кино'],
-    vibes: ['🌙 Сова','🎧 Меломан','☕ Кофеман'],
-    photos: [{ kind:'gradient', grad:'linear-gradient(150deg,#7c3aed,#ec4899)', emoji:'🌸' }],
-    status: 'Ищу напарника в Valorant 💜', about: 'Люблю спокойные катки и уютные вечера с музыкой.',
-    level: 4, xp: 62, zodiac: '♎ Весы'
-  },
-  {
-    id: 'demo_max',
-    name: 'Максим', age: 24, gender: 'm', mode: 'gamer',
-    city: 'Санкт-Петербург', occupation: 'working', workSchedule: '5/2 удалёнка',
-    games: ['cs2','dota2','gta5','lethal'],
-    platform: 'pc', customPlatform: '', playTimes: ['evening'], customPlayTime: '', playDays: ['fri','sat','sun'],
-    interests: ['💻 Технологии','🍕 Еда','🎲 Настолки'],
-    vibes: ['🕹️ Хардкор','🍕 Фуди'],
-    photos: [{ kind:'gradient', grad:'linear-gradient(150deg,#0ea5e9,#6366f1)', emoji:'🎮' }],
-    status: 'Го катку после работы 🎯', about: 'Собираю тиму для спокойных игр без токсичности.',
-    level: 3, xp: 45, zodiac: '♌ Лев'
-  },
-  {
-    id: 'demo_kira',
-    name: 'Кира', age: 22, gender: 'f', mode: 'regular',
-    city: 'Казань', occupation: 'working', workSchedule: 'Гибкий график',
-    games: [],
-    platform: '', customPlatform: '', playTimes: [], customPlayTime: '', playDays: [],
-    interests: ['🎨 Рисование','✈️ Путешествия','📚 Книги','🐱 Кошки'],
-    vibes: ['🎨 Арт','📚 Книги','🌅 Жаворонок'],
-    photos: [{ kind:'gradient', grad:'linear-gradient(150deg,#ec4899,#f97316)', emoji:'✨' }],
-    status: 'За тёплые разговоры и кино', about: 'Рисую, читаю и планирую следующую поездку.',
-    level: 2, xp: 80, zodiac: '♊ Близнецы'
-  },
-  {
-    id: 'demo_danya',
-    name: 'Даниил', age: 25, gender: 'm', mode: 'regular',
-    city: 'Екатеринбург', occupation: 'working', workSchedule: '5/2',
-    games: [],
-    platform: '', customPlatform: '', playTimes: [], customPlayTime: '', playDays: [],
-    interests: ['🏋️ Спорт','🏔️ Горы','☕ Кофе','🎬 Кино'],
-    vibes: ['🏋️ Качалка','☕ Кофеман'],
-    photos: [{ kind:'gradient', grad:'linear-gradient(150deg,#10b981,#0ea5e9)', emoji:'🏔️' }],
-    status: 'Больше про горы и кофе', about: 'Люблю активный отдых и долгие прогулки.',
-    level: 2, xp: 30, zodiac: '♐ Стрелец'
-  }
-];
-
-const RANDOM_POOL = [];
-const MOCK_INCOMING = DEMO_PROFILES.slice(0, 3).map(p => Object.assign({}, p));
-
-const POINTS = [
-  { label:'Ежедневный вход',    value: 1  },
-  { label:'Заполненный профиль', value: 5  },
-  { label:'Лайк анкеты',         value: 1  },
-  { label:'Первое сообщение',    value: 2  },
-  { label:'Приглашённый друг',   value: 10 }
-];
-
-const LIMITS = [
-  { label:'Лайков в день',      value:'20 / 20' },
-  { label:'Суперлайков в день', value:'1 / 1'   },
-  { label:'Мэтчей одновременно', value:'50'     },
-  { label:'Буст анкеты',        value:'недоступен' }
-];
-
-const LOGIN_DAYS = [1,1,1,0,1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,0,1,1,1,1,1,1,0,1,1,1].map(Boolean);
-
-const LEVEL_TITLES = ['Новичок','Игрок','Тиммейт','Напарник','Ветеран','Легенда'];
-
-/* ============================================================
-   3. STATE
-   ============================================================ */
-const STORE_KEY = 'romantic_proto_v1';
-
-const state = {
-  screen: 'search',
-  winter: true,
-  registered: false,
-  settings: {
-    winter: true, notify: true, visible: true,
-    theme: 'system',
-    themeCustom: { accent: '#db2777', mode: 'dark' }
-  },
-  profile: null,
-  incomingLikes: MOCK_INCOMING.slice(),
-  myLikes: [],
-  likesTab: 'incoming',
-  randomIndex: 0,
-  randomBusy: false,
-  chatQuery: '',
-  chats: {},
-  activeChat: null,
-  currentLevelProfile: null,
-  regStep: 0,
-  editMode: false,
-  reg: {
-    name: '', age: '', gender: '', mode: '', city: '',
-    occupation: '', workSchedule: '',
-    games: [], platform: '', customPlatform: '',
-    playTimes: [], customPlayTime: '', playDays: [],
-    interests: [], vibes: [], photos: [],
-    status: '', about: ''
-  }
-};
-
-function persist(){
-  try {
-    localStorage.setItem(STORE_KEY, JSON.stringify({
-      profile: state.profile,
-      winter: state.winter,
-      settings: state.settings,
-      myLikes: state.myLikes,
-      chats: state.chats,
-      registered: state.registered
-    }));
-  } catch (e) {}
-  saveMyProfileToCloud();
-}
-
-function load(){
-  try {
-    const raw = localStorage.getItem(STORE_KEY);
-    if (!raw) return;
-    const d = JSON.parse(raw);
-    if (d.profile){
-      state.profile = d.profile;
-      if (!state.profile.mode) state.profile.mode = 'gamer';
-      if (!state.profile.platform) state.profile.platform = '';
-      if (typeof state.profile.customPlatform !== 'string') state.profile.customPlatform = '';
-      if (!Array.isArray(state.profile.playTimes)) state.profile.playTimes = [];
-      if (typeof state.profile.customPlayTime !== 'string') state.profile.customPlayTime = '';
-      if (!Array.isArray(state.profile.playDays)) state.profile.playDays = [];
-      if (!Array.isArray(state.profile.interests)) state.profile.interests = [];
-      if (!state.profile.occupation) state.profile.occupation = 'none';
-      if (typeof state.profile.workSchedule !== 'string') state.profile.workSchedule = '';
-      if (!Array.isArray(state.profile.photos)) state.profile.photos = [];
-    }
-    if (d.settings) state.settings = Object.assign({}, state.settings, d.settings);
-    if (!state.settings.theme) state.settings.theme = 'system';
-    if (!state.settings.themeCustom) state.settings.themeCustom = { accent: '#db2777', mode: 'dark' };
-    if (typeof d.winter === 'boolean') state.winter = d.winter;
-    if (Array.isArray(d.myLikes)) state.myLikes = d.myLikes;
-    if (d.chats && typeof d.chats === 'object') state.chats = d.chats;
-    if (typeof d.registered === 'boolean') state.registered = d.registered;
-  } catch (e) {}
-}
-
-/* ============================================================
-   4. FORMATTERS
-   ============================================================ */
-function isGamer(profile){ return !profile || profile.mode !== 'regular'; }
-
-function formatPlatform(p){
-  if (!p) return '—';
-  const parts = [];
-  const plat = PLATFORMS.find(x => x.id === p.platform);
-  if (plat) parts.push(`${plat.icon} ${plat.label}`);
-  if (p.customPlatform) parts.push(escapeHTML(p.customPlatform));
-  return parts.length ? parts.join(', ') : '—';
-}
-
-function formatPlaySchedule(p){
-  if (!p) return '—';
-  const times = (p.playTimes || []).map(id => PLAY_TIMES.find(t => t.id === id)).filter(Boolean);
-  const days  = (p.playDays || []).map(id => PLAY_DAYS.find(d => d.id === id)).filter(Boolean);
-
-  const timeParts = times.map(t => `${t.icon} ${t.label}`);
-  if (p.customPlayTime) timeParts.push(escapeHTML(p.customPlayTime));
-
-  let dayStr = '';
-  if (days.length === 7) dayStr = 'каждый день';
-  else if (days.length === 5 && days.every(d => ['mon','tue','wed','thu','fri'].includes(d.id))) dayStr = 'по будням';
-  else if (days.length) dayStr = days.map(d => d.label).join(', ');
-
-  const parts = [];
-  if (timeParts.length) parts.push(timeParts.join(' · '));
-  if (dayStr) parts.push(dayStr);
-  return parts.length ? parts.join(' · ') : '—';
-}
-
-function formatOccupation(p){
-  if (!p) return '';
-  const occ = OCCUPATIONS.find(x => x.id === p.occupation);
-  if (!occ || occ.id === 'none') return '';
-  const parts = [`${occ.icon} ${occ.label}`];
-  if (p.workSchedule) parts.push(`· ${escapeHTML(p.workSchedule)}`);
-  return parts.join(' ');
-}
-
-/* ============================================================
-   5. PROFILE CARD RENDERER
-   ============================================================ */
 function profileCardHTML(p, opts = {}){
-  const photos = (p.photos && p.photos.length) ? p.photos : [
-    { kind:'gradient', grad:'linear-gradient(150deg,#4c1d95 0%,#db2777 100%)', emoji:'💜' }
-  ];
+  const photos = (p.photos && p.photos.length) ? p.photos : [{ kind:'gradient', grad:'linear-gradient(150deg,#4c1d95 0%,#db2777 100%)', emoji:'💜' }];
   const n = photos.length;
   const idx = (((opts.photoIndex || 0) % n) + n) % n;
   const photo = photos[idx];
-
-  const gamer = isGamer(p);
-
-  const sharedEnabled = Array.isArray(opts.sharedWith);
-  const sharedSet = sharedEnabled
-    ? new Set((p.games || []).filter(g => opts.sharedWith.includes(g) && GAME_MAP[g]))
-    : new Set();
-
+  const gamer = p.mode !== 'regular';
   const allGames = (p.games || []).map(id => GAME_MAP[id]).filter(Boolean);
 
-  let ordered = allGames;
-  if (sharedEnabled){
-    ordered = [
-      ...allGames.filter(g => sharedSet.has(g.id)),
-      ...allGames.filter(g => !sharedSet.has(g.id))
-    ];
-  }
-
-  const onlyShared = sharedEnabled && !!opts.sharedOnly;
-  const base = onlyShared ? ordered.filter(g => sharedSet.has(g.id)) : ordered;
-  const visible = opts.gamesExpanded ? base : base.slice(0, 12);
-
-  const gamesHTML = visible.map(g => {
-    const isShared = sharedSet.has(g.id);
-    return `<button class="game${isShared ? ' shared' : ''}" type="button" tabindex="-1">
-      <span class="g-ico">${escapeHTML(g.icon)}</span>
-      <span class="g-name">${escapeHTML(g.name)}</span>
-      ${isShared ? '<i class="shared-dot"></i>' : ''}
-    </button>`;
-  }).join('');
-
-  const sharedNames = Array.from(sharedSet).map(id => GAME_MAP[id]).filter(Boolean).map(g => g.name);
-
-  const moreBtn = base.length > 12
-    ? `<button class="games-more" data-games-more type="button">
-         ${opts.gamesExpanded ? 'Свернуть список' : `Показать все игры (${base.length})`}
-       </button>`
-    : '';
-
-  const safeName    = escapeHTML(p.name || '—');
-  const safeAge     = escapeHTML(p.age);
-  const safeCity    = escapeHTML(p.city || '—');
-  const safeZodiac  = escapeHTML(p.zodiac || '');
-  const safeStatus  = escapeHTML(p.status || 'Просто смотрю');
-  const safeAbout   = escapeHTML(p.about || '—');
-  const safeGender  = p.gender === 'f' ? '♀' : '♂';
-  const safeLevel   = escapeHTML(p.level || 1);
-
-  const occStr = formatOccupation(p);
-  const platStr = gamer ? formatPlatform(p) : '';
-  const schedStr = gamer ? formatPlaySchedule(p) : '';
-
-  const interestsHTML = (!gamer && (p.interests || []).length)
-    ? `
-      <div class="sec-title"><span>Интересы</span></div>
-      <div class="vibes">
-        ${p.interests.map(v => `<span class="vibe">${escapeHTML(v)}</span>`).join('')}
-      </div>`
-    : '';
-
   return `
-  <article class="card profile-card">
+  <article class="card">
     <div class="carousel">
-      <div class="photo" style="background:${photoBg(photo)}">
-        ${photoInnerHTML(photo)}
-      </div>
+      <div class="photo" style="background:${photoBg(photo)}">${photoInnerHTML(photo)}</div>
       <div class="photo-shade"></div>
-
       ${n > 1 ? `
-      <div class="carousel-bars">
-        ${photos.map((_, i) => `<i class="${i === idx ? 'on' : ''}" data-bar="${i}"></i>`).join('')}
-      </div>
-      <button class="car-nav prev" data-car="-1" aria-label="Предыдущее">‹</button>
-      <button class="car-nav next" data-car="1" aria-label="Следующее">›</button>
+        <div class="carousel-bars">${photos.map((_, i) => `<i class="${i === idx ? 'on' : ''}" data-bar="${i}"></i>`).join('')}</div>
+        <button class="car-nav prev" data-car="-1" type="button">‹</button>
+        <button class="car-nav next" data-car="1" type="button">›</button>
       ` : ''}
     </div>
-
     <div class="card-body">
       <div class="head-row">
-        <h2 class="p-name">${safeName}${safeAge ? ', ' + safeAge : ''}</h2>
-        <span class="p-gender">${safeGender}</span>
-        <button class="lv-badge" data-lv="1" type="button">Lv. ${safeLevel} ›</button>
+        <h2 class="p-name">${escapeHTML(p.name || '—')}${p.age ? ', ' + escapeHTML(p.age) : ''}</h2>
+        <span class="p-gender">${p.gender === 'f' ? '♀' : '♂'}</span>
+        <button class="lv-badge" data-lv="1" type="button">Lv. ${escapeHTML(p.level || 1)} ›</button>
       </div>
-
-      <div class="p-meta">
-        <span>📍 ${safeCity}</span>
-        ${p.zodiac ? `<span class="dot">·</span><span>${safeZodiac}</span>` : ''}
-      </div>
-
-      <div class="p-status">💜 ${safeStatus}</div>
-
+      <div class="p-meta"><span>📍 ${escapeHTML(p.city || '—')}</span></div>
+      <div class="p-status">💜 ${escapeHTML(p.status || 'Просто смотрю')}</div>
       <div class="sec-title"><span>Вайб</span></div>
-      <div class="vibes">
-        ${(p.vibes || []).length
-          ? (p.vibes || []).map(v => `<span class="vibe">${escapeHTML(v)}</span>`).join('')
-          : '<span class="vibe" style="opacity:.55">Пока не указан</span>'}
-      </div>
-
-      ${interestsHTML}
-
+      <div class="vibes">${(p.vibes || []).length ? p.vibes.map(v => `<span class="vibe">${escapeHTML(v)}</span>`).join('') : '<span class="vibe" style="opacity:.55">Пока не указан</span>'}</div>
       ${gamer ? `
-        <div class="sec-title">
-          <span>Игры</span>
-          ${sharedEnabled
-            ? `<button class="filter-chip${onlyShared ? ' on' : ''}" data-shared-toggle type="button">
-                 ${onlyShared ? 'Только общие ✓' : 'Только общие'}
-               </button>`
-            : ''}
-        </div>
-
-        <div class="games">${gamesHTML}</div>
-        ${moreBtn}
-        ${sharedEnabled
-          ? `<div class="shared-note">
-               ${sharedNames.length
-                 ? `Общих игр: ${sharedNames.length} — ${sharedNames.map(escapeHTML).join(', ')}`
-                 : 'Общих игр пока нет'}
-             </div>`
-          : ''}
+        <div class="sec-title"><span>Игры</span></div>
+        <div class="games">${allGames.map(g => `<button class="game" type="button" tabindex="-1"><span class="g-ico">${g.icon}</span><span class="g-name">${escapeHTML(g.name)}</span></button>`).join('') || '<span class="vibe" style="opacity:.55">Не указаны</span>'}</div>
       ` : ''}
-
-      ${occStr ? `
-        <div class="info-block">
-          <div class="ib-title">💼 Занятость</div>
-          <div class="ib-text">${occStr}</div>
-        </div>
-      ` : ''}
-
-      ${gamer ? `
-        <div class="info-block">
-          <div class="ib-title">🖥️ Где играет</div>
-          <div class="ib-text">${platStr}</div>
-        </div>
-        <div class="info-block">
-          <div class="ib-title">🕒 Когда играет</div>
-          <div class="ib-text">${schedStr}</div>
-        </div>
-      ` : ''}
-
       <div class="info-block" style="margin-bottom:14px">
         <div class="ib-title">📝 О себе</div>
-        <div class="ib-text">${safeAbout}</div>
+        <div class="ib-text">${escapeHTML(p.about || '—')}</div>
       </div>
     </div>
   </article>`;
 }
 
 function mountProfileCard(container, profile, opts = {}){
-  const local = {
-    photoIndex: opts.photoIndex || 0,
-    sharedOnly: !!opts.sharedOnly,
-    gamesExpanded: false
-  };
-
-  function draw(){
-    container.innerHTML = profileCardHTML(profile, Object.assign({}, opts, local));
-  }
-
+  const local = { photoIndex: opts.photoIndex || 0 };
+  const draw = () => { container.innerHTML = profileCardHTML(profile, Object.assign({}, opts, local)); };
   container.onclick = (e) => {
     const nav = e.target.closest('[data-car]');
     if (nav){
-      const photos = (profile.photos && profile.photos.length) ? profile.photos : [{}];
-      const n = photos.length;
+      const n = (profile.photos && profile.photos.length) || 1;
       local.photoIndex = (local.photoIndex + Number(nav.dataset.car) + n) % n;
-      haptic();
-      draw();
-      return;
+      draw(); return;
     }
-
     const bar = e.target.closest('[data-bar]');
     if (bar){ local.photoIndex = Number(bar.dataset.bar); draw(); return; }
-
-    if (e.target.closest('[data-lv]')){
-      openLevelSheet(profile, profile === state.profile || profile.id === 'me');
-      return;
-    }
-    if (e.target.closest('[data-shared-toggle]')){ local.sharedOnly = !local.sharedOnly; haptic(); draw(); return; }
-    if (e.target.closest('[data-games-more]')){ local.gamesExpanded = !local.gamesExpanded; haptic(); draw(); return; }
+    if (e.target.closest('[data-lv]')) openLevelSheet(profile, true);
   };
-
   draw();
-  return { redraw: draw };
 }
 
-/* ============================================================
-   6. NAVIGATION
-   ============================================================ */
 function go(name){
   state.screen = name;
   $$('.screen').forEach(s => s.classList.toggle('active', s.dataset.screen === name));
   $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
-
-  if (name === 'search')  refreshSearchCard();
-  if (name === 'likes')   renderLikes();
-  if (name === 'random'){
-    if (!RANDOM_POOL.length) fillRandomPool();
-    renderRandom();
-    refreshCloudPool();
-  }
-  if (name === 'chats')   renderChats();
+  if (name === 'search') refreshSearchCard();
+  if (name === 'likes') renderLikes();
+  if (name === 'random'){ renderRandom(); refreshCloudPool(); }
+  if (name === 'chats') renderChats();
   if (name === 'profile') renderProfile();
-
-  updateBackButton();
   haptic();
 }
 
 function updateBadges(){
-  const likes = state.incomingLikes.length;
-  const chats = state.myLikes.length;
-
   const bl = $('#badgeLikes');
-  bl.textContent = likes > 9 ? '9+' : likes;
-  bl.style.display = likes ? '' : 'none';
-
+  bl.textContent = state.incomingLikes.length;
+  bl.style.display = state.incomingLikes.length ? '' : 'none';
   const bc = $('#badgeChats');
-  bc.textContent = chats > 9 ? '9+' : chats;
-  bc.style.display = chats ? '' : 'none';
-}
-
-function updateBackButton(){
-  if (!IS_TG) return;
-  try {
-    let needed = false;
-    if (!state.registered) needed = state.regStep > 0;
-    else needed = sheetOpenFlag || state.screen !== 'search';
-    if (needed) tg.BackButton.show();
-    else tg.BackButton.hide();
-  } catch (e) {}
-}
-
-/* ============================================================
-   7. LIKES
-   ============================================================ */
-function renderLikes(){
-  $('#cntIn').textContent  = state.incomingLikes.length;
-  $('#cntOut').textContent = state.myLikes.length;
-
-  $$('#likesSeg button').forEach(b => {
-    b.classList.toggle('active', b.dataset.ltab === state.likesTab);
-  });
-
-  const list = state.likesTab === 'incoming' ? state.incomingLikes : state.myLikes;
-  const box = $('#likesContent');
-
-  if (!list.length){
-    box.innerHTML = `
-      <div class="empty">
-        <div class="empty-ico">💜</div>
-        <div class="empty-title">${state.likesTab === 'incoming' ? 'Пока никто не лайкнул' : 'Ты ещё никого не лайкнула'}</div>
-        <div class="empty-sub">
-          ${state.likesTab === 'incoming'
-            ? 'Заполни анкету и добавь больше деталей — так тебя чаще находят.'
-            : 'Открой поиск анкет — понравившиеся появятся здесь.'}
-        </div>
-        <button class="btn-primary" data-go="${state.likesTab === 'incoming' ? 'search' : 'random'}">
-          ${state.likesTab === 'incoming' ? 'Открыть анкету' : 'Открыть поиск'}
-        </button>
-      </div>`;
-    return;
-  }
-
-  const gamer = isGamer(state.profile);
-
-  box.innerHTML = `<div class="likes-grid">
-    ${list.map(p => {
-      let sub = '';
-      if (gamer){
-        const myGames = (state.profile && state.profile.games) || [];
-        const shared = (p.games || []).filter(g => myGames.includes(g) && GAME_MAP[g]).length;
-        sub = shared ? `🎮 ${shared} общих игр` : '🎮 общих игр нет';
-      } else {
-        sub = `📍 ${escapeHTML(p.city || '—')}`;
-      }
-      const firstPhoto = (p.photos && p.photos[0]) ? p.photos[0] : {};
-      return `<button class="like-card" data-like-card="${escapeAttr(p.id)}" type="button">
-        <div class="like-photo" style="background:${photoBg(firstPhoto)}">
-          ${photoInnerHTML(firstPhoto)}
-          <div class="photo-shade"></div>
-        </div>
-        <div class="like-info">
-          <div class="like-name">${escapeHTML(p.name)}, ${escapeHTML(p.age)}</div>
-          <div class="like-sub">${sub}</div>
-        </div>
-      </button>`;
-    }).join('')}
-  </div>`;
-}
-
-function openLikeProfileSheet(peerId){
-  const all = [...state.incomingLikes, ...state.myLikes];
-  const peer = all.find(p => String(p.id) === String(peerId));
-  if (!peer) return;
-
-  openSheet(`
-    <div class="sheet-head">
-      <h3>${escapeHTML(peer.name)}, ${escapeHTML(peer.age)}</h3>
-      <button class="sheet-close" data-close type="button">✕</button>
-    </div>
-    <div id="likeSheetCard"></div>
-    <div style="display:flex;gap:10px;margin-top:14px">
-      <button class="btn-primary" id="btnLikeBack" type="button">❤️ Лайкнуть в ответ</button>
-    </div>
-  `);
-
-  const myGames = (state.profile && state.profile.games) || [];
-  mountProfileCard($('#likeSheetCard'), peer, {
-    sharedWith: myGames
-  });
-
-  const btnBack = $('#btnLikeBack');
-  const already = state.myLikes.some(x => String(x.id) === String(peer.id));
-  if (already){
-    btnBack.textContent = '💬 Написать сообщение';
-  }
-  btnBack.onclick = () => {
-    if (!state.myLikes.some(x => String(x.id) === String(peer.id))){
-      state.myLikes.push(peer);
-      pushLikeToCloud(peer.id);
-      persist();
-      updateBadges();
-      renderLikes();
-      toast(`Ты лайкнула ${peer.name} в ответ 💜`);
-    }
-    closeSheet();
-    go('chats');
-    setTimeout(() => openChat(peer.id), 250);
-  };
-}
-
-/* ============================================================
-   8. SEARCH / RANDOM
-   ============================================================ */
-function fillRandomPool(){
-  RANDOM_POOL.length = 0;
-  DEMO_PROFILES.forEach(p => RANDOM_POOL.push(p));
-  if (state.profile && isGamer(state.profile)){
-    const mine = new Set(state.profile.games || []);
-    RANDOM_POOL.sort((a, b) => {
-      const sa = (a.games || []).filter(g => mine.has(g)).length;
-      const sb2 = (b.games || []).filter(g => mine.has(g)).length;
-      return sb2 - sa;
-    });
-  }
-}
-
-async function refreshCloudPool(){
-  if (!HAS_SUPABASE || !isRealTgUser()) return;
-  const cloud = await fetchOtherProfilesFromCloud();
-  if (!cloud.length) return;
-
-  const existingIds = new Set(cloud.map(p => String(p.id)));
-  const merged = cloud.slice();
-  DEMO_PROFILES.forEach(d => {
-    if (!existingIds.has(String(d.id))) merged.push(d);
-  });
-
-  RANDOM_POOL.length = 0;
-  RANDOM_POOL.push(...merged);
-  renderRandom();
+  bc.textContent = state.myLikes.length;
+  bc.style.display = state.myLikes.length ? '' : 'none';
 }
 
 function refreshSearchCard(){
-  if (!state.profile) return;
-  const myGames = state.profile.games || [];
-  mountProfileCard($('#searchCard'), state.profile, {
-    sharedWith: myGames
-  });
+  if (state.profile) mountProfileCard($('#searchCard'), state.profile);
+}
+
+async function refreshCloudPool(){
+  if (!HAS_SUPABASE || !isRealTgUser()){ RANDOM_POOL.length = 0; renderRandom(); return; }
+  const cloud = await fetchOtherProfilesFromCloud();
+  RANDOM_POOL.length = 0;
+  RANDOM_POOL.push(...cloud);
+  if (state.randomIndex >= RANDOM_POOL.length) state.randomIndex = 0;
+  renderRandom();
 }
 
 function renderRandom(){
   const wrap = $('#randomWrap');
   const dock = $('#randomDock');
-
-  if (!RANDOM_POOL.length){
-    fillRandomPool();
-  }
-
   if (!RANDOM_POOL.length){
     dock.style.display = 'none';
-    wrap.innerHTML = `
-      <div class="empty">
-        <div class="empty-ico">🔍</div>
-        <div class="empty-title">Пока нет анкет</div>
-        <div class="empty-sub">Когда появятся другие пользователи поблизости — они окажутся здесь.</div>
-      </div>`;
+    wrap.innerHTML = `<div class="empty"><div class="empty-ico">🔍</div><div class="empty-title">Пока нет других анкет</div><div class="empty-sub">Как только друг или другие пользователи завершат регистрацию — они появятся здесь.</div><button class="btn-primary" id="btnReloadPool" type="button">Обновить</button></div>`;
+    const b = $('#btnReloadPool'); if (b) b.onclick = () => refreshCloudPool();
     return;
   }
-
   if (state.randomIndex >= RANDOM_POOL.length){
     dock.style.display = 'none';
-    wrap.innerHTML = `
-      <div class="empty">
-        <div class="empty-ico">🔍</div>
-        <div class="empty-title">Анкеты закончились</div>
-        <div class="empty-sub">Ты посмотрела все анкеты поблизости.</div>
-        <button class="btn-primary" id="btnRandomReset">Начать поиск заново</button>
-      </div>`;
-    const rb = $('#btnRandomReset');
-    if (rb) rb.onclick = () => { state.randomIndex = 0; renderRandom(); haptic(); };
+    wrap.innerHTML = `<div class="empty"><div class="empty-ico">🔍</div><div class="empty-title">Анкеты закончились</div><button class="btn-primary" id="btnRandomReset" type="button">Начать заново</button></div>`;
+    const b = $('#btnRandomReset'); if (b) b.onclick = () => { state.randomIndex = 0; renderRandom(); };
     return;
   }
-
   dock.style.display = '';
   const p = RANDOM_POOL[state.randomIndex];
-  const gamer = isGamer(p);
-  const myGamer = isGamer(state.profile);
-
-  const myGames = (state.profile && state.profile.games) || [];
-  const shared = (gamer && myGamer)
-    ? (p.games || []).filter(g => myGames.includes(g) && GAME_MAP[g])
-    : [];
-
-  const firstPhoto = (p.photos && p.photos[0]) ? p.photos[0] : {};
-
+  const ph = (p.photos && p.photos[0]) || {};
   wrap.innerHTML = `
-    <div class="search-head">
-      <span>Анкеты рядом</span>
-      <span>${state.randomIndex + 1} / ${RANDOM_POOL.length}</span>
-    </div>
-
+    <div class="search-head"><span>Анкеты рядом</span><span>${state.randomIndex + 1} / ${RANDOM_POOL.length}</span></div>
     <div class="rand-card" id="randomCard">
-      <div class="rand-photo" style="background:${photoBg(firstPhoto)}">
-        ${photoInnerHTML(firstPhoto)}
-        <div class="photo-shade"></div>
-        <div class="rand-lvl">Lv. ${escapeHTML(p.level || 1)}</div>
-      </div>
+      <div class="rand-photo" style="background:${photoBg(ph)}">${photoInnerHTML(ph)}<div class="photo-shade"></div><div class="rand-lvl">Lv. ${escapeHTML(p.level || 1)}</div></div>
       <div class="rand-body">
-        <div class="head-row">
-          <h2 class="p-name">${escapeHTML(p.name)}, ${escapeHTML(p.age)}</h2>
-          <span class="p-gender">${p.gender === 'f' ? '♀' : '♂'}</span>
-        </div>
-        <div class="p-meta">
-          <span>📍 ${escapeHTML(p.city || '—')}</span>
-          ${p.zodiac ? `<span class="dot">·</span><span>${escapeHTML(p.zodiac)}</span>` : ''}
-        </div>
+        <div class="head-row"><h2 class="p-name">${escapeHTML(p.name)}, ${escapeHTML(p.age)}</h2><span class="p-gender">${p.gender === 'f' ? '♀' : '♂'}</span></div>
+        <div class="p-meta"><span>📍 ${escapeHTML(p.city || '—')}</span></div>
         <div class="p-status">💜 ${escapeHTML(p.status || 'Просто смотрю')}</div>
-
-        ${gamer && myGamer ? `
-          <div class="sec-title" style="margin-top:15px">
-            <span>Общие игры</span><span>${shared.length}</span>
-          </div>
-          <div class="rand-games">
-            ${shared.length
-              ? shared.map(id => GAME_MAP[id]).filter(Boolean).map(g =>
-                  `<span class="rand-game">${escapeHTML(g.icon)} ${escapeHTML(g.name)}</span>`
-                ).join('')
-              : '<span class="rand-game">Пока нет общих игр</span>'}
-          </div>
-        ` : ''}
       </div>
     </div>`;
 }
 
 function randomAct(kind){
-  if (!RANDOM_POOL.length) return;
-  if (state.randomBusy) return;
-  const card = $('#randomCard');
-  if (!card) return;
-
+  if (!RANDOM_POOL.length || state.randomBusy) return;
+  const card = $('#randomCard'); if (!card) return;
   state.randomBusy = true;
-  haptic();
   const dir = kind === 'like' ? 1 : -1;
   card.style.transform = `translateX(${dir * 95}px) rotate(${dir * 11}deg)`;
   card.style.opacity = '0';
-
   setTimeout(() => {
     if (kind === 'like'){
       const p = RANDOM_POOL[state.randomIndex];
       if (p && !state.myLikes.some(x => String(x.id) === String(p.id))){
         state.myLikes.push(p);
         pushLikeToCloud(p.id);
+        persistLocalOnly();
+        updateBadges();
+        toast(`Лайк отправлен ${p.name} 💜`);
       }
-      persist();
-      updateBadges();
-      toast(`Ты лайкнула ${p ? p.name : ''} 💜`);
     }
     state.randomIndex++;
     state.randomBusy = false;
     renderRandom();
-  }, 260);
+  }, 240);
 }
 
-/* ============================================================
-   9. CHATS
-   ============================================================ */
-let chatPollTimer = null;
+function renderLikes(){
+  $('#cntIn').textContent = state.incomingLikes.length;
+  $('#cntOut').textContent = state.myLikes.length;
+  $$('#likesSeg button').forEach(b => b.classList.toggle('active', b.dataset.ltab === state.likesTab));
+  const list = state.likesTab === 'incoming' ? state.incomingLikes : state.myLikes;
+  const box = $('#likesContent');
+  if (!list.length){
+    box.innerHTML = `<div class="empty"><div class="empty-ico">💜</div><div class="empty-title">Пока пусто</div><button class="btn-primary" data-go="random" type="button">Открыть поиск</button></div>`;
+    return;
+  }
+  box.innerHTML = `<div class="likes-grid">${list.map(p => {
+    const ph = (p.photos && p.photos[0]) || {};
+    return `<button class="like-card" data-like-card="${escapeAttr(p.id)}" type="button"><div class="like-photo" style="background:${photoBg(ph)}">${photoInnerHTML(ph)}</div><div class="like-info"><div class="like-name">${escapeHTML(p.name)}, ${escapeHTML(p.age)}</div><div class="like-sub">📍 ${escapeHTML(p.city || '—')}</div></div></button>`;
+  }).join('')}</div>`;
+}
 
 function renderChats(){
   const q = (state.chatQuery || '').trim().toLowerCase();
-  const matches = state.myLikes.filter(p => !q || (p.name || '').toLowerCase().includes(q));
+  const list = state.myLikes.filter(p => !q || (p.name || '').toLowerCase().includes(q));
   const box = $('#matchesList');
-
-  if (!state.myLikes.length){
-    box.innerHTML = `
-      <div class="empty" style="padding:30px 16px">
-        <div class="empty-ico">💬</div>
-        <div class="empty-title">Пока нет мэтчей</div>
-        <div class="empty-sub">Лайкай анкеты — когда симпатия станет взаимной, здесь появится чат.</div>
-        <button class="btn-primary" data-go="random">Открыть поиск</button>
-      </div>`;
+  if (!list.length){
+    box.innerHTML = `<div class="empty" style="padding:30px 16px"><div class="empty-ico">💬</div><div class="empty-title">Пока нет мэтчей</div><button class="btn-primary" data-go="random" type="button">Открыть поиск</button></div>`;
     return;
   }
-
-  if (!matches.length){
-    box.innerHTML = `
-      <div class="empty" style="padding:30px 16px">
-        <div class="empty-title">Ничего не найдено</div>
-        <div class="empty-sub">Попробуй другой запрос</div>
-      </div>`;
-    return;
-  }
-
-  const gamer = isGamer(state.profile);
-  const lastMsg = gamer ? 'Привет! Го катку?' : 'Начни общение 👋';
-
-  box.innerHTML = matches.map(p => {
-    const av = (p.photos && p.photos[0]) ? p.photos[0] : {};
-    return `<button class="thread" data-chat="${escapeAttr(p.id)}" type="button">
-      <div class="thread-av" style="background:${photoBg(av)}">${photoInnerHTML(av)}</div>
-      <div class="thread-main">
-        <div class="thread-top">
-          <span class="thread-name">${escapeHTML(p.name)}, ${escapeHTML(p.age)}</span>
-          <span class="thread-time">2 мин</span>
-        </div>
-        <div class="thread-sub">${escapeHTML(lastMsg)}</div>
-      </div>
-    </button>`;
+  box.innerHTML = list.map(p => {
+    const av = (p.photos && p.photos[0]) || {};
+    return `<button class="thread" data-chat="${escapeAttr(p.id)}" type="button"><div class="thread-av" style="background:${photoBg(av)}">${photoInnerHTML(av)}</div><div class="thread-main"><div class="thread-name">${escapeHTML(p.name)}, ${escapeHTML(p.age)}</div><div class="thread-sub">Открыть чат</div></div></button>`;
   }).join('');
 }
 
-const BOT_REPLIES = [
-  'Принято! Уже ищу тебе подходящих людей 🎮',
-  'Класс! Кстати, у тебя несколько совпадений по интересам 👀',
-  'Так держать! Не забывай заходить каждый день — это +1 XP ✨',
-  'Понял тебя. Попробуй ещё поиск — там новые анкеты 🔍',
-  'Супер. Напиши, если нужна помощь с настройками ⚙️'
-];
-
-function openChat(id){
+let chatPollTimer = null;
+async function openChat(id){
   const peer = state.myLikes.find(p => String(p.id) === String(id));
   if (!peer) return;
-
   const peerId = String(peer.id);
-  const isDemo = peerId.startsWith('demo_');
-
-  if (!state.chats[peerId]){
-    const gamer = isGamer(state.profile);
-    state.chats[peerId] = gamer
-      ? [{ from:'bot', text:'Привет! Видела, что мы совпали по играм 🎮' }, { from:'bot', text:'Го вечером катку?' }]
-      : [{ from:'bot', text:'Привет! 👋' }, { from:'bot', text:'Как дела?' }];
-  }
-
   state.activeChat = peerId;
-
-  const html = `
-    <div class="sheet-head">
-      <h3>${escapeHTML(peer.name)}</h3>
-      <button class="sheet-close" data-close type="button">✕</button>
-    </div>
-    <div class="chat-log" id="chatLog"></div>
-    <div class="chat-input-row">
-      <input class="search-input" id="chatInput" placeholder="Сообщение..." autocomplete="off">
-      <button class="send-btn" id="chatSend" type="button">➤</button>
-    </div>`;
-
-  openSheet(html);
+  openSheet(`<div class="sheet-head"><h3>${escapeHTML(peer.name)}</h3><button class="sheet-close" data-close type="button">✕</button></div><div class="chat-log" id="chatLog"></div><div class="chat-input-row"><input class="search-input" id="chatInput" placeholder="Сообщение..." autocomplete="off"><button class="send-btn" id="chatSend" type="button">➤</button></div>`);
   renderChatLog(peerId);
-
-  const input = $('#chatInput');
-  const send  = $('#chatSend');
-
+  const cloudMsgs = await fetchMessagesFromCloud(peerId);
+  if (cloudMsgs.length){ state.chats[peerId] = cloudMsgs; renderChatLog(peerId); }
+  const input = $('#chatInput'), send = $('#chatSend');
   const doSend = async () => {
-    const text = input.value.trim();
-    if (!text) return;
+    const text = input.value.trim(); if (!text) return;
     if (!state.chats[peerId]) state.chats[peerId] = [];
-    state.chats[peerId].push({ from:'me', text });
+    state.chats[peerId].push({ from: 'me', text });
     input.value = '';
     renderChatLog(peerId);
-    persist();
-
-    if (!isDemo){
-      await sendMessageToCloud(peerId, text);
-    } else {
-      setTimeout(() => {
-        const reply = BOT_REPLIES[Math.floor(Math.random() * BOT_REPLIES.length)];
-        state.chats[peerId].push({ from:'bot', text: reply });
-        if (state.activeChat === peerId) renderChatLog(peerId);
-        persist();
-      }, 700);
-    }
+    persistLocalOnly();
+    await sendMessageToCloud(peerId, text);
   };
-
   send.onclick = doSend;
-  input.onkeydown = (e) => { if (e.key === 'Enter'){ e.preventDefault(); doSend(); } };
-  setTimeout(() => input.focus(), 320);
-
+  input.onkeydown = e => { if (e.key === 'Enter'){ e.preventDefault(); doSend(); } };
   clearInterval(chatPollTimer);
-  if (!isDemo && HAS_SUPABASE){
-    chatPollTimer = setInterval(async () => {
-      if (state.activeChat !== peerId) return;
-      const cloudMsgs = await fetchMessagesFromCloud(peerId);
-      if (cloudMsgs.length){
-        state.chats[peerId] = cloudMsgs;
-        renderChatLog(peerId);
-      }
-    }, 2500);
-  }
+  chatPollTimer = setInterval(async () => {
+    if (state.activeChat !== peerId) return;
+    const msgs = await fetchMessagesFromCloud(peerId);
+    if (msgs.length){ state.chats[peerId] = msgs; renderChatLog(peerId); }
+  }, 2500);
 }
 
 function renderChatLog(id){
-  const log = $('#chatLog');
-  if (!log) return;
+  const log = $('#chatLog'); if (!log) return;
   const msgs = state.chats[id] || [];
-  log.innerHTML = msgs.map(m =>
-    `<div class="msg ${m.from === 'me' ? 'me' : 'bot'}">${escapeHTML(m.text)}</div>`
-  ).join('');
+  log.innerHTML = msgs.length
+    ? msgs.map(m => `<div class="msg ${m.from === 'me' ? 'me' : 'bot'}">${escapeHTML(m.text)}</div>`).join('')
+    : `<div style="text-align:center;color:var(--mute);font-size:12.5px;padding:18px 0">Сообщений пока нет</div>`;
   log.scrollTop = log.scrollHeight;
 }
 
-/* ============================================================
-   10. PROFILE SCREEN
-   ============================================================ */
 function renderProfile(){
-  const p = state.profile;
-  if (!p) return;
-
-  const av = (p.photos && p.photos[0]) ? p.photos[0] : {};
-  const avEl = $('#profAvatar');
+  const p = state.profile; if (!p) return;
+  const av = (p.photos && p.photos[0]) || {};
   const r = resolvePhoto(av);
-  if (r.isGradient){
-    avEl.innerHTML = escapeHTML((p.name || '?').trim().charAt(0).toUpperCase() || '?');
-  } else {
-    avEl.innerHTML = photoInnerHTML(av);
-  }
-
-  $('#profName').textContent = `${p.name || '—'}, ${p.age || ''}`.trim().replace(/,\s*$/, '');
+  $('#profAvatar').innerHTML = r.isGradient ? escapeHTML((p.name || '?').charAt(0).toUpperCase()) : photoInnerHTML(av);
+  $('#profName').textContent = `${p.name || '—'}${p.age ? ', ' + p.age : ''}`;
   $('#profMeta').textContent = `${p.city || '—'} · Lv. ${p.level || 1}`;
-  $('#profStatus').value     = p.status || '';
-  $('#lvlText').textContent  = `Lv. ${p.level || 1}`;
-  $('#lvlBar').style.width   = `${Math.max(0, Math.min(100, p.xp || 0))}%`;
-  $('#lvlSub').textContent   = `${p.xp || 0} / 100 XP до Lv. ${(p.level || 1) + 1}`;
+  $('#profStatus').value = p.status || '';
+  $('#lvlText').textContent = `Lv. ${p.level || 1}`;
+  $('#lvlBar').style.width = `${Math.max(0, Math.min(100, p.xp || 0))}%`;
+  $('#lvlSub').textContent = `${p.xp || 0} / 100 XP до Lv. ${(p.level || 1) + 1}`;
 }
 
-/* ============================================================
-   11. SHEETS
-   ============================================================ */
 let sheetOpenFlag = false;
-
 function openSheet(html){
-  const body = $('#sheetBody');
-  body.innerHTML = html;
-  body.scrollTop = 0;
+  $('#sheetBody').innerHTML = html;
   $('#sheet').classList.add('open');
   $('#backdrop').classList.add('open');
   sheetOpenFlag = true;
-  updateBackButton();
 }
-
 function closeSheet(){
   $('#sheet').classList.remove('open');
   $('#backdrop').classList.remove('open');
   sheetOpenFlag = false;
   state.activeChat = null;
   clearInterval(chatPollTimer);
-  chatPollTimer = null;
-  updateBackButton();
 }
-
-function levelTitle(lv){
-  return LEVEL_TITLES[Math.min(Math.max(0, (lv || 1) - 1), LEVEL_TITLES.length - 1)] || 'Игрок';
+function openLevelSheet(profile){
+  openSheet(`<div class="sheet-head"><h3>Уровень</h3><button class="sheet-close" data-close type="button">✕</button></div><div class="lvl-hero"><div class="lvl-badge">Lv. ${escapeHTML(profile.level || 1)}</div><div class="lvl-title">${LEVEL_TITLES[Math.min(5, (profile.level || 1) - 1)]}</div></div>`);
 }
-
-/* ---------- Level ---------- */
-function openLevelSheet(profile, isMe){
-  state.currentLevelProfile = profile;
-  const xp = profile.xp ?? 34;
-
-  const html = `
-    <div class="sheet-head">
-      <h3>${isMe ? 'Мой уровень' : `Уровень · ${escapeHTML(profile.name)}`}</h3>
-      <button class="sheet-close" data-close type="button">✕</button>
-    </div>
-
-    <div class="lvl-hero">
-      <div class="lvl-badge">Lv. ${escapeHTML(profile.level || 1)}</div>
-      <div class="lvl-title">${escapeHTML(levelTitle(profile.level))}</div>
-      <div class="bar" style="margin:14px 0 0"><i style="width:${Math.min(100, Math.max(0, xp))}%"></i></div>
-      <div class="lvl-sub">${escapeHTML(xp)}% до уровня ${escapeHTML((profile.level || 1) + 1)}</div>
-    </div>
-
-    <div class="seg-control small" id="lvlSeg">
-      <button data-lvl-tab="activity" class="active" type="button">Активность</button>
-      <button data-lvl-tab="limits" type="button">Лимиты</button>
-    </div>
-
-    <div id="lvlContent"></div>`;
-
-  openSheet(html);
-  renderLevelTab('activity');
-}
-
-function renderLevelTab(tab){
-  const box = $('#lvlContent');
-  if (!box) return;
-
-  $$('#lvlSeg button').forEach(b => b.classList.toggle('active', b.dataset.lvlTab === tab));
-
-  if (tab === 'activity'){
-    const logged = LOGIN_DAYS.filter(Boolean).length;
-    box.innerHTML = `
-      <div class="sec-title" style="margin-top:2px">
-        <span>Входы за 30 дней</span><span>${logged} / 30</span>
-      </div>
-      <div class="days">
-        ${LOGIN_DAYS.map(d => `<i class="${d ? 'on' : ''}"></i>`).join('')}
-      </div>
-
-      <div class="sec-title">
-        <span>Откуда очки</span><span>+${POINTS.reduce((a, p) => a + p.value, 0)} XP / день</span>
-      </div>
-      <div class="rows">
-        ${POINTS.map(p => `<div class="row"><span>${escapeHTML(p.label)}</span><b>+${escapeHTML(p.value)}</b></div>`).join('')}
-      </div>
-
-      <div class="sec-title"><span>Правила уровней</span></div>
-      <ul class="rules">
-        <li>Уровень растёт от ежедневной активности: вход, лайки, сообщения и заполненный профиль.</li>
-        <li>Максимум за сутки — 20 XP. Очки не сгорают и не сбрасываются.</li>
-        <li>С 3 уровня открываются суперлайки, с 5 — бесплатный буст анкеты раз в неделю.</li>
-        <li>Читерство и спам обнуляют прогресс без возможности восстановления.</li>
-      </ul>`;
-  } else {
-    box.innerHTML = `
-      <div class="rows">
-        ${LIMITS.map(l => `<div class="row"><span>${escapeHTML(l.label)}</span><b>${escapeHTML(l.value)}</b></div>`).join('')}
-      </div>
-
-      <div class="sec-title"><span>Что откроется дальше</span></div>
-      <ul class="rules">
-        <li><b>Lv. 2</b> — 5 суперлайков в день</li>
-        <li><b>Lv. 3</b> — твоя анкета показывается первой</li>
-        <li><b>Lv. 4</b> — безлимит лайков</li>
-        <li><b>Lv. 5</b> — буст анкеты раз в неделю бесплатно</li>
-      </ul>`;
-  }
-}
-
-/* ---------- Settings ---------- */
 function openSettings(){
-  const s = state.settings;
-
-  const row = (key, icon, label) => `
-    <div class="list-item" data-toggle="${key}" role="switch">
-      <span class="li-ico">${icon}</span>
-      <span>${escapeHTML(label)}</span>
-      <span class="switch ${s[key] ? 'on' : ''}" data-switch="${key}"></span>
-    </div>`;
-
-  openSheet(`
-    <div class="sheet-head">
-      <h3>Настройки</h3>
-      <button class="sheet-close" data-close type="button">✕</button>
-    </div>
-
-    <div class="sec-title" style="margin-top:0"><span>Оформление</span></div>
-    <div class="list" style="margin-top:0">
-      <div class="list-item" data-open-theme-picker role="button" tabindex="0">
-        <span class="li-ico">🎨</span>
-        <span>Тема приложения</span>
-        <span class="li-arrow">›</span>
-      </div>
-      ${row('winter', '❄️', 'Зимний декор')}
-    </div>
-
-    <div class="sec-title"><span>Поведение</span></div>
-    <div class="list" style="margin-top:0">
-      ${row('notify', '🔔', 'Уведомления')}
-      ${row('visible', '👀', 'Показывать меня в поиске')}
-    </div>
-
-    <ul class="rules">
-      <li>Настройки сохраняются на устройстве и в облаке.</li>
-      <li>Зимний декор добавляет снежинки, сугробы и гирлянду.</li>
-    </ul>`);
-}
-
-function toggleSetting(key){
-  state.settings[key] = !state.settings[key];
-  if (key === 'winter'){ state.winter = state.settings.winter; applyWinter(); }
-  const sw = document.querySelector(`[data-switch="${key}"]`);
-  if (sw) sw.classList.toggle('on', state.settings[key]);
-  persist();
-  haptic();
-}
-
-/* ---------- Theme picker ---------- */
-function openThemePicker(){
-  const cur = state.settings.theme || 'system';
-  const themes = Object.entries(PRESET_THEMES);
-
-  openSheet(`
-    <div class="sheet-head">
-      <h3>Тема приложения</h3>
-      <button class="sheet-close" data-close type="button">✕</button>
-    </div>
-
-    <div class="theme-grid">
-      ${themes.map(([id, t]) => `
-        <button class="theme-card${cur === id ? ' on' : ''}" data-pick-theme="${escapeAttr(id)}" type="button">
-          <div class="theme-preview" style="background: linear-gradient(135deg, ${t.preview[0]} 0%, ${t.preview[1]} 60%, ${t.preview[2]} 100%)"></div>
-          <div class="theme-name">${escapeHTML(t.name)}</div>
-          <div class="theme-desc">${escapeHTML(t.desc || '')}</div>
-        </button>
-      `).join('')}
-    </div>
-
-    <div class="sec-title"><span>Своя тема</span></div>
-    <button class="btn-primary" data-open-custom-theme type="button">Создать свою</button>
-  `);
-}
-
-function openCustomThemePicker(){
-  const cur = state.settings.themeCustom || { accent: '#db2777', mode: 'dark' };
-
-  openSheet(`
-    <div class="sheet-head">
-      <h3>Своя тема</h3>
-      <button class="sheet-close" data-close type="button">✕</button>
-    </div>
-
-    <div class="field">
-      <label>Основной цвет</label>
-      <div class="custom-accent-row">
-        <input type="color" id="customAccentPicker" value="${escapeAttr(cur.accent)}" class="color-picker">
-        <input type="text" id="customAccentHex" value="${escapeAttr(cur.accent)}" placeholder="#db2777" maxlength="7" style="flex:1;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-family:monospace;font-size:14px;outline:none;text-align:center;letter-spacing:.5px">
-      </div>
-    </div>
-
-    <div class="field">
-      <label>Режим</label>
-      <div class="seg-control small" style="margin-bottom:0" id="customModeSeg">
-        <button type="button" data-custom-mode="dark" class="${cur.mode === 'dark' ? 'active' : ''}">🌙 Тёмная</button>
-        <button type="button" data-custom-mode="light" class="${cur.mode === 'light' ? 'active' : ''}">☀️ Светлая</button>
-      </div>
-    </div>
-
-    <div class="theme-preview-big" id="customPreview"></div>
-
-    <button class="btn-primary" id="btnApplyCustomTheme" style="margin-top:14px" type="button">Применить</button>
-  `);
-
-  const picker = $('#customAccentPicker');
-  const hexInp = $('#customAccentHex');
-  const preview = $('#customPreview');
-  const modeSeg = $('#customModeSeg');
-
-  function getMode(){
-    const act = modeSeg.querySelector('button.active');
-    return act ? act.dataset.customMode : 'dark';
-  }
-
-  function updatePreview(){
-    const accent = hexInp.value.trim();
-    const mode = getMode();
-    if (!/^#[0-9a-fA-F]{6}$/.test(accent)){
-      preview.style.background = 'linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%)';
-      return;
-    }
-    const vars = makeCustomThemeVars(accent, mode);
-    preview.style.background = `linear-gradient(135deg, ${vars['--bg']} 0%, ${vars['--surface']} 55%, ${vars['--purple']} 100%)`;
-  }
-  updatePreview();
-
-  picker.oninput = (e) => {
-    hexInp.value = e.target.value;
-    updatePreview();
-  };
-  hexInp.oninput = (e) => {
-    let v = e.target.value.trim();
-    if (v && v[0] !== '#') v = '#' + v;
-    if (/^#[0-9a-fA-F]{6}$/.test(v)){
-      picker.value = v;
-      updatePreview();
-    }
-  };
-
-  modeSeg.onclick = (e) => {
-    const btn = e.target.closest('[data-custom-mode]');
-    if (!btn) return;
-    $$('[data-custom-mode]', modeSeg).forEach(b => b.classList.toggle('active', b === btn));
-    haptic();
-    updatePreview();
-  };
-
-  $('#btnApplyCustomTheme').onclick = () => {
-    const accent = hexInp.value.trim();
-    const mode = getMode();
-    if (!/^#[0-9a-fA-F]{6}$/.test(accent)){
-      toast('Введите цвет в формате #RRGGBB');
-      return;
-    }
-    state.settings.themeCustom = { accent, mode };
-    state.settings.theme = 'custom';
-    applyThemeById('custom');
-    persist();
+  openSheet(`<div class="sheet-head"><h3>Настройки</h3><button class="sheet-close" data-close type="button">✕</button></div><div class="list"><div class="list-item" data-toggle="winter"><span class="li-ico">❄️</span><span>Зимний декор</span><span class="switch ${state.winter ? 'on' : ''}"></span></div><div class="list-item" id="btnResetCache"><span class="li-ico">🧹</span><span>Очистить локальный кэш</span></div></div>`);
+  const rc = $('#btnResetCache');
+  if (rc) rc.onclick = () => {
+    localStorage.removeItem(STORE_KEY);
+    clearDraft();
+    state.myLikes = []; state.chats = {}; state.incomingLikes = [];
+    toast('Локальный кэш очищен');
     closeSheet();
-    toast('Своя тема применена ✨');
-    haptic();
   };
 }
 
-/* ============================================================
-   12. WINTER DECOR
-   ============================================================ */
 function initSnowfall(){
-  const box = $('#snowfall');
-  if (!box || box.childElementCount) return;
-  for (let i = 0; i < 28; i++){
-    const f = document.createElement('i');
-    f.className = 'snowflake';
-    const size = 2 + Math.random() * 3.5;
-    f.style.left = Math.random() * 100 + '%';
-    f.style.width = size + 'px';
-    f.style.height = size + 'px';
-    f.style.opacity = (0.35 + Math.random() * 0.55).toFixed(2);
-    f.style.animationDuration = (6 + Math.random() * 9) + 's';
-    f.style.animationDelay = (-Math.random() * 10) + 's';
-    f.style.setProperty('--dx', (Math.random() * 80 - 40).toFixed(1) + 'px');
+  const box = $('#snowfall'); if (!box || box.childElementCount) return;
+  for (let i = 0; i < 24; i++){
+    const f = document.createElement('i'); f.className = 'snowflake';
+    const s = 2 + Math.random() * 3;
+    f.style.left = Math.random() * 100 + '%'; f.style.width = s + 'px'; f.style.height = s + 'px';
+    f.style.animationDuration = (6 + Math.random() * 8) + 's';
+    f.style.setProperty('--dx', (Math.random() * 60 - 30).toFixed(1) + 'px');
     box.appendChild(f);
   }
 }
-
 function initLights(){
-  const box = $('#lights');
-  if (!box || box.childElementCount) return;
-  const colors = ['#a855f7', '#ec4899', '#f59e0b', '#38bdf8', '#22c55e'];
-  const count = 16;
-  for (let i = 0; i < count; i++){
-    const b = document.createElement('i');
-    b.className = 'bulb';
-    const c = colors[i % colors.length];
-    b.style.setProperty('--c', c);
+  const box = $('#lights'); if (!box || box.childElementCount) return;
+  const colors = ['#a855f7','#ec4899','#f59e0b','#38bdf8','#22c55e'];
+  for (let i = 0; i < 16; i++){
+    const b = document.createElement('i'); b.className = 'bulb';
+    b.style.setProperty('--c', colors[i % colors.length]);
     b.style.setProperty('--y', (4 + (i % 2) * 5) + 'px');
-    b.style.animationDelay = (Math.random() * 2).toFixed(2) + 's';
     box.appendChild(b);
   }
 }
-
 function applyWinter(){
-  const app = $('#app');
-  const on = !!state.winter;
-  app.classList.toggle('no-season', !on);
-  if (on){
-    initSnowfall();
-    initLights();
-  }
+  $('#app').classList.toggle('no-season', !state.winter);
+  if (state.winter){ initSnowfall(); initLights(); }
 }
 
-/* ============================================================
-   13. REGISTRATION / EDIT PROFILE
-   ============================================================ */
-const REG_STEPS = 6;
-
-function resetRegFromProfile(){
-  const p = state.profile || {};
-  state.reg = {
-    name: p.name || '',
-    age: p.age ? String(p.age) : '',
-    gender: p.gender || '',
-    mode: p.mode || '',
-    city: p.city || '',
-    occupation: p.occupation || '',
-    workSchedule: p.workSchedule || '',
-    games: Array.isArray(p.games) ? p.games.slice() : [],
-    platform: p.platform || '',
-    customPlatform: p.customPlatform || '',
-    playTimes: Array.isArray(p.playTimes) ? p.playTimes.slice() : [],
-    customPlayTime: p.customPlayTime || '',
-    playDays: Array.isArray(p.playDays) ? p.playDays.slice() : [],
-    interests: Array.isArray(p.interests) ? p.interests.slice() : [],
-    vibes: Array.isArray(p.vibes) ? p.vibes.slice() : [],
-    photos: Array.isArray(p.photos) ? p.photos.slice() : [],
-    status: p.status || '',
-    about: p.about || ''
-  };
-  state.regStep = 0;
-}
+const REG_STEPS = 7;
 
 function openRegistration(editMode = false){
   state.editMode = editMode;
   if (editMode && state.profile){
-    resetRegFromProfile();
-  } else if (!state.reg.name){
+    const p = state.profile;
     state.reg = {
-      name: (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) || '',
-      age: '', gender: '', mode: '', city: '',
-      occupation: '', workSchedule: '',
-      games: [], platform: '', customPlatform: '',
-      playTimes: [], customPlayTime: '', playDays: [],
-      interests: [], vibes: [], photos: [],
-      status: '', about: ''
+      name: p.name || '', age: p.age ? String(p.age) : '', gender: p.gender || '',
+      mode: p.mode || 'gamer', city: p.city || '', occupation: p.occupation || 'none',
+      workSchedule: p.workSchedule || '', games: (p.games || []).slice(),
+      platform: p.platform || '', playTimes: (p.playTimes || []).slice(),
+      playDays: (p.playDays || []).slice(), interests: (p.interests || []).slice(),
+      vibes: (p.vibes || []).slice(), photos: (p.photos || []).slice(),
+      status: p.status || '', about: p.about || ''
     };
     state.regStep = 0;
+  } else {
+    try {
+      const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+      if (draft && draft.reg){
+        state.reg = Object.assign({}, state.reg, draft.reg);
+        state.regStep = Number(draft.step) || 0;
+      } else {
+        state.reg = {
+          name: (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) || '',
+          age: '', gender: '', mode: '', city: '', occupation: '', workSchedule: '',
+          games: [], platform: '', playTimes: [], playDays: [], interests: [], vibes: [], photos: [],
+          status: '', about: ''
+        };
+        state.regStep = 0;
+      }
+    } catch (e) { state.regStep = 0; }
   }
-
   $('#regLayer').hidden = false;
   $('#app').classList.add('registering');
   renderRegStep();
-  updateBackButton();
 }
 
 function closeRegistration(){
   $('#regLayer').hidden = true;
   $('#regLayer').innerHTML = '';
   $('#app').classList.remove('registering');
-  updateBackButton();
 }
 
 function renderRegStep(){
   const layer = $('#regLayer');
-  if (!layer) return;
-  const r = state.reg;
-  const step = state.regStep;
-  const total = REG_STEPS;
-
-  let contentHTML = '';
-  let navHTML = '';
+  const r = state.reg, step = state.regStep;
+  let contentHTML = '', navHTML = '';
 
   if (step === 0){
-    contentHTML = `
-      <div class="reg-step">
-        <div class="reg-welcome-icon">💜</div>
-        <h1 class="reg-title">Добро пожаловать в Romantic</h1>
-        <p class="reg-sub">Найдём людей по вайбу, интересам и любимым играм. Анкета займёт меньше минуты.</p>
-      </div>`;
-    navHTML = `
-      <div class="reg-nav">
-        <button class="btn-primary" data-reg-next type="button">Начать</button>
-      </div>`;
+    contentHTML = `<div class="reg-step"><div class="reg-welcome-icon">💜</div><h1 class="reg-title">Romantic</h1><p class="reg-sub">Только реальные анкеты без ботов.</p></div>`;
+    navHTML = `<div class="reg-nav"><button class="btn-primary" data-reg-next type="button">Начать</button></div>`;
   } else if (step === 1){
-    contentHTML = `
-      <div class="reg-step">
-        <h1 class="reg-title">Как тебя зовут?</h1>
-        <p class="reg-sub">Имя и возраст видны другим пользователям.</p>
-        <input class="reg-input" id="regName" placeholder="Имя" value="${escapeAttr(r.name)}" autocomplete="off">
-        <input class="reg-input" id="regAge" type="number" min="16" max="99" placeholder="Возраст" value="${escapeAttr(r.age)}">
-        <div class="reg-gender-row">
-          <button class="reg-gender-btn${r.gender === 'f' ? ' on' : ''}" data-reg-gender="f" type="button">
-            <span class="g-emoji">♀</span><span>Девушка</span>
-          </button>
-          <button class="reg-gender-btn${r.gender === 'm' ? ' on' : ''}" data-reg-gender="m" type="button">
-            <span class="g-emoji">♂</span><span>Парень</span>
-          </button>
-        </div>
-      </div>`;
-    navHTML = `
-      <div class="reg-nav">
-        <button class="btn-secondary" data-reg-prev type="button">‹</button>
-        <button class="btn-primary" data-reg-next type="button">Далее</button>
-      </div>`;
+    contentHTML = `<div class="reg-step"><h1 class="reg-title">Как тебя зовут?</h1><input class="reg-input" id="regName" placeholder="Имя" value="${escapeAttr(r.name)}"><input class="reg-input" id="regAge" type="number" min="16" max="99" placeholder="Возраст" value="${escapeAttr(r.age)}"><div class="reg-gender-row"><button class="reg-gender-btn${r.gender==='f'?' on':''}" data-reg-gender="f" type="button"><span class="g-emoji">♀</span><span>Девушка</span></button><button class="reg-gender-btn${r.gender==='m'?' on':''}" data-reg-gender="m" type="button"><span class="g-emoji">♂</span><span>Парень</span></button></div></div>`;
+    navHTML = `<div class="reg-nav"><button class="btn-secondary" data-reg-prev type="button">‹</button><button class="btn-primary" data-reg-next type="button">Далее</button></div>`;
   } else if (step === 2){
-    contentHTML = `
-      <div class="reg-step">
-        <h1 class="reg-title">Город и цель</h1>
-        <p class="reg-sub">Укажи город и выбери, что тебе ближе.</p>
-        <input class="reg-input" id="regCity" placeholder="Город" value="${escapeAttr(r.city)}" autocomplete="off">
-        <div class="reg-section-title">Режим анкеты</div>
-        <div class="reg-picks">
-          <button class="reg-pick${r.mode === 'gamer' ? ' on' : ''}" data-reg-mode="gamer" type="button">🎮 Поиск напарников по играм</button>
-          <button class="reg-pick${r.mode === 'regular' ? ' on' : ''}" data-reg-mode="regular" type="button">💜 Просто знакомства</button>
-        </div>
-      </div>`;
-    navHTML = `
-      <div class="reg-nav">
-        <button class="btn-secondary" data-reg-prev type="button">‹</button>
-        <button class="btn-primary" data-reg-next type="button">Далее</button>
-      </div>`;
+    contentHTML = `<div class="reg-step"><h1 class="reg-title">Город и режим</h1><input class="reg-input" id="regCity" placeholder="Город" value="${escapeAttr(r.city)}"><div class="reg-picks"><button class="reg-pick${r.mode==='gamer'?' on':''}" data-reg-mode="gamer" type="button">🎮 Игры</button><button class="reg-pick${r.mode==='regular'?' on':''}" data-reg-mode="regular" type="button">💜 Знакомства</button></div></div>`;
+    navHTML = `<div class="reg-nav"><button class="btn-secondary" data-reg-prev type="button">‹</button><button class="btn-primary" data-reg-next type="button">Далее</button></div>`;
   } else if (step === 3){
-    if (r.mode === 'regular'){
-      contentHTML = `
-        <div class="reg-step scrollable">
-          <h1 class="reg-title">Что тебе интересно?</h1>
-          <p class="reg-sub">Выбери до 8 интересов.</p>
-          <div class="reg-picks">
-            ${INTERESTS.map(it => `<button class="reg-pick${r.interests.includes(it) ? ' on' : ''}" data-reg-interest="${escapeAttr(it)}" type="button">${escapeHTML(it)}</button>`).join('')}
-          </div>
-          <div class="reg-count">Выбрано: <b>${r.interests.length}</b> / 8</div>
-        </div>`;
-    } else {
-      contentHTML = `
-        <div class="reg-step scrollable">
-          <h1 class="reg-title">Во что играешь?</h1>
-          <p class="reg-sub">Выбери до 8 игр — по ним мы будем искать общие.</p>
-          <div class="reg-picks">
-            ${GAMES.map(g => `<button class="reg-pick${r.games.includes(g.id) ? ' on' : ''}" data-reg-game="${escapeAttr(g.id)}" type="button">${escapeHTML(g.icon)} ${escapeHTML(g.name)}</button>`).join('')}
-          </div>
-          <div class="reg-count">Выбрано: <b>${r.games.length}</b> / 8</div>
-        </div>`;
-    }
-    navHTML = `
-      <div class="reg-nav">
-        <button class="btn-secondary" data-reg-prev type="button">‹</button>
-        <button class="btn-primary" data-reg-next type="button">Далее</button>
-      </div>`;
+    const list = r.mode === 'regular' ? INTERESTS.map(x => ({ id:x, label:x })) : GAMES.map(g => ({ id:g.id, label:`${g.icon} ${g.name}` }));
+    const activeArr = r.mode === 'regular' ? r.interests : r.games;
+    contentHTML = `<div class="reg-step scrollable"><h1 class="reg-title">${r.mode==='regular'?'Интересы':'Игры'}</h1><div class="reg-picks">${list.map(it => `<button class="reg-pick${activeArr.includes(it.id)?' on':''}" data-reg-pick="${escapeAttr(it.id)}" type="button">${escapeHTML(it.label)}</button>`).join('')}</div></div>`;
+    navHTML = `<div class="reg-nav"><button class="btn-secondary" data-reg-prev type="button">‹</button><button class="btn-primary" data-reg-next type="button">Далее</button></div>`;
   } else if (step === 4){
-    const gamer = r.mode !== 'regular';
-    contentHTML = `
-      <div class="reg-step scrollable">
-        <h1 class="reg-title">Вайб и занятость</h1>
-        <p class="reg-sub">Несколько деталей, которые помогают начать диалог.</p>
-
-        <div class="reg-section-title">Вайб (до 4)</div>
-        <div class="reg-picks">
-          ${VIBE_OPTIONS.map(v => `<button class="reg-pick${r.vibes.includes(v) ? ' on' : ''}" data-reg-vibe="${escapeAttr(v)}" type="button">${escapeHTML(v)}</button>`).join('')}
-        </div>
-
-        <div class="reg-section-title">Занятость</div>
-        <div class="reg-picks">
-          ${OCCUPATIONS.map(o => `<button class="reg-pick${r.occupation === o.id ? ' on' : ''}" data-reg-occ="${o.id}" type="button">${o.icon} ${o.label}</button>`).join('')}
-        </div>
-        ${r.occupation && r.occupation !== 'none' ? `
-          <input class="reg-input" id="regSchedule" placeholder="${escapeAttr(schedulePlaceholder(r.occupation))}" value="${escapeAttr(r.workSchedule)}" style="margin-top:10px">
-        ` : ''}
-
-        ${gamer ? `
-          <div class="reg-section-title">Платформа</div>
-          <div class="reg-picks">
-            ${PLATFORMS.map(p => `<button class="reg-pick${r.platform === p.id ? ' on' : ''}" data-reg-platform="${p.id}" type="button">${p.icon} ${p.label}</button>`).join('')}
-          </div>
-          <div class="reg-section-title">Когда играешь</div>
-          <div class="reg-picks">
-            ${PLAY_TIMES.map(t => `<button class="reg-pick${r.playTimes.includes(t.id) ? ' on' : ''}" data-reg-time="${t.id}" type="button">${t.icon} ${t.label}</button>`).join('')}
-          </div>
-          <div class="reg-picks" style="margin-top:8px">
-            ${PLAY_DAYS.map(d => `<button class="reg-pick${r.playDays.includes(d.id) ? ' on' : ''}" data-reg-day="${d.id}" type="button">${d.label}</button>`).join('')}
-          </div>
-        ` : ''}
-      </div>`;
-    navHTML = `
-      <div class="reg-nav">
-        <button class="btn-secondary" data-reg-prev type="button">‹</button>
-        <button class="btn-primary" data-reg-next type="button">Далее</button>
-      </div>`;
+    contentHTML = `<div class="reg-step scrollable"><h1 class="reg-title">Вайб</h1><div class="reg-picks">${VIBE_OPTIONS.map(v => `<button class="reg-pick${r.vibes.includes(v)?' on':''}" data-reg-vibe="${escapeAttr(v)}" type="button">${escapeHTML(v)}</button>`).join('')}</div></div>`;
+    navHTML = `<div class="reg-nav"><button class="btn-secondary" data-reg-prev type="button">‹</button><button class="btn-primary" data-reg-next type="button">Далее</button></div>`;
   } else if (step === 5){
-    contentHTML = `
-      <div class="reg-step scrollable">
-        <h1 class="reg-title">Фото анкеты</h1>
-        <p class="reg-sub">Добавь до 9 фото или видео. Они сохранятся в облаке.</p>
-        <div class="media-grid" id="regMediaGrid"></div>
-        <input type="file" id="regFileInput" accept="image/*,video/*" hidden>
-        <div class="media-hint">Первое фото станет главным в анкете. Нажмите «+», чтобы добавить файл.</div>
-      </div>`;
-    navHTML = `
-      <div class="reg-nav">
-        <button class="btn-secondary" data-reg-prev type="button">‹</button>
-        <button class="btn-primary" data-reg-next type="button">Далее</button>
-      </div>`;
+    contentHTML = `<div class="reg-step scrollable"><h1 class="reg-title">Фото анкеты</h1><div class="media-grid" id="regMediaGrid"></div><input type="file" id="regFileInput" accept="image/*,video/*" hidden><div class="media-hint">Можно пропустить и добавить фото позже.</div></div>`;
+    navHTML = `<div class="reg-nav"><button class="btn-secondary" data-reg-prev type="button">‹</button><button class="btn-primary" data-reg-next type="button">Далее</button></div>`;
   } else {
-    contentHTML = `
-      <div class="reg-step scrollable">
-        <h1 class="reg-title">Почти готово</h1>
-        <p class="reg-sub">Добавь короткий статус и пару слов о себе.</p>
-        <input class="reg-input" id="regStatus" placeholder="Статус (например: Го катку вечером)" value="${escapeAttr(r.status)}" autocomplete="off">
-        <textarea class="reg-input" id="regAbout" placeholder="О себе" style="min-height:92px;text-align:left">${escapeHTML(r.about)}</textarea>
-      </div>`;
-    navHTML = `
-      <div class="reg-nav">
-        <button class="btn-secondary" data-reg-prev type="button">‹</button>
-        <button class="btn-primary" data-reg-finish type="button">${state.editMode ? 'Сохранить' : 'Готово'}</button>
-      </div>`;
+    contentHTML = `<div class="reg-step scrollable"><h1 class="reg-title">О себе</h1><input class="reg-input" id="regStatus" placeholder="Статус" value="${escapeAttr(r.status)}"><textarea class="reg-input" id="regAbout" placeholder="Пара слов о себе" style="min-height:92px;text-align:left">${escapeHTML(r.about)}</textarea></div>`;
+    navHTML = `<div class="reg-nav"><button class="btn-secondary" data-reg-prev type="button">‹</button><button class="btn-primary" data-reg-finish type="button">${state.editMode ? 'Сохранить' : 'Готово'}</button></div>`;
   }
 
-  layer.innerHTML = `
-    <div class="reg-inner">
-      <div class="reg-progress">
-        ${Array.from({ length: total }, (_, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}
-      </div>
-      <div class="reg-content">${contentHTML}</div>
-      ${navHTML}
-    </div>`;
-
+  layer.innerHTML = `<div class="reg-inner"><div class="reg-progress">${Array.from({ length: REG_STEPS }, (_, i) => `<i class="${i<=step?'on':''}"></i>`).join('')}</div><div class="reg-content">${contentHTML}</div>${navHTML}</div>`;
   bindRegEvents();
   if (step === 5) renderRegMedia();
 }
 
 function renderRegMedia(){
-  const grid = $('#regMediaGrid');
-  if (!grid) return;
+  const grid = $('#regMediaGrid'); if (!grid) return;
   const photos = state.reg.photos || [];
-
-  grid.innerHTML = photos.map((ph, idx) => `
-    <div class="media-tile">
-      ${photoInnerHTML(ph)}
-      <button class="media-remove" data-reg-remove-photo="${idx}" type="button">✕</button>
-    </div>
-  `).join('') + (
-    photos.length < MAX_PHOTOS
-      ? `<button class="media-add" id="regAddPhoto" type="button">+</button>`
-      : ''
-  );
-
-  const addBtn = $('#regAddPhoto');
-  const fileInp = $('#regFileInput');
-  if (addBtn && fileInp){
-    addBtn.onclick = () => fileInp.click();
-    fileInp.onchange = async (e) => {
-      const file = e.target.files && e.target.files[0];
-      fileInp.value = '';
-      if (!file) return;
-      toast('Загружаю...');
-      const res = await addMediaFile(file);
-      if (res){
-        state.reg.photos.push(res);
-        renderRegMedia();
-      }
+  grid.innerHTML = photos.map((ph, idx) => `<div class="media-tile">${photoInnerHTML(ph)}<button class="media-remove" data-rm="${idx}" type="button">✕</button></div>`).join('') + (photos.length < MAX_PHOTOS ? `<button class="media-add" id="regAddPhoto" type="button">+</button>` : '');
+  const addBtn = $('#regAddPhoto'), inp = $('#regFileInput');
+  if (addBtn && inp){
+    addBtn.onclick = () => inp.click();
+    inp.onchange = async (e) => {
+      const f = e.target.files && e.target.files[0]; inp.value = ''; if (!f) return;
+      addBtn.disabled = true; toast('Загружаю фото...');
+      try {
+        const res = await addMediaFile(f);
+        if (res){ state.reg.photos.push(res); saveDraft(); renderRegMedia(); }
+      } finally { addBtn.disabled = false; }
     };
   }
-
-  grid.onclick = (e) => {
-    const rm = e.target.closest('[data-reg-remove-photo]');
-    if (!rm) return;
-    const idx = Number(rm.dataset.regRemovePhoto);
-    const removed = state.reg.photos.splice(idx, 1)[0];
-    if (removed && removed.mediaId) deleteMediaFile(removed.mediaId);
-    renderRegMedia();
+  grid.onclick = e => {
+    const rm = e.target.closest('[data-rm]'); if (!rm) return;
+    state.reg.photos.splice(Number(rm.dataset.rm), 1);
+    saveDraft(); renderRegMedia();
   };
 }
 
 function bindRegEvents(){
-  const layer = $('#regLayer');
-
-  $$('[data-reg-gender]', layer).forEach(btn => {
-    btn.onclick = () => {
-      state.reg.gender = btn.dataset.regGender;
-      renderRegStep();
-      haptic();
-    };
+  const layer = $('#regLayer'), r = state.reg;
+  $$('[data-reg-gender]', layer).forEach(b => b.onclick = () => { r.gender = b.dataset.regGender; saveDraft(); renderRegStep(); });
+  $$('[data-reg-mode]', layer).forEach(b => b.onclick = () => { r.mode = b.dataset.regMode; saveDraft(); renderRegStep(); });
+  $$('[data-reg-pick]', layer).forEach(b => b.onclick = () => {
+    const arr = r.mode === 'regular' ? r.interests : r.games;
+    const id = b.dataset.regPick, i = arr.indexOf(id);
+    if (i >= 0) arr.splice(i, 1); else if (arr.length < 8) arr.push(id); else { toast('Максимум 8'); return; }
+    saveDraft(); renderRegStep();
+  });
+  $$('[data-reg-vibe]', layer).forEach(b => b.onclick = () => {
+    const v = b.dataset.regVibe, i = r.vibes.indexOf(v);
+    if (i >= 0) r.vibes.splice(i, 1); else if (r.vibes.length < 4) r.vibes.push(v); else { toast('Максимум 4'); return; }
+    saveDraft(); renderRegStep();
   });
 
-  $$('[data-reg-mode]', layer).forEach(btn => {
-    btn.onclick = () => {
-      state.reg.mode = btn.dataset.regMode;
-      renderRegStep();
-      haptic();
-    };
-  });
+  const prev = $('[data-reg-prev]', layer);
+  if (prev) prev.onclick = () => { if (state.regStep > 0){ state.regStep--; saveDraft(); renderRegStep(); } };
 
-  $$('[data-reg-game]', layer).forEach(btn => {
-    btn.onclick = () => {
-      const id = btn.dataset.regGame;
-      const arr = state.reg.games;
-      const i = arr.indexOf(id);
-      if (i >= 0) arr.splice(i, 1);
-      else if (arr.length < 8) arr.push(id);
-      else { toast('Максимум 8 игр'); return; }
-      renderRegStep();
-      haptic();
-    };
-  });
-
-  $$('[data-reg-interest]', layer).forEach(btn => {
-    btn.onclick = () => {
-      const v = btn.dataset.regInterest;
-      const arr = state.reg.interests;
-      const i = arr.indexOf(v);
-      if (i >= 0) arr.splice(i, 1);
-      else if (arr.length < 8) arr.push(v);
-      else { toast('Максимум 8 интересов'); return; }
-      renderRegStep();
-      haptic();
-    };
-  });
-
-  $$('[data-reg-vibe]', layer).forEach(btn => {
-    btn.onclick = () => {
-      const v = btn.dataset.regVibe;
-      const arr = state.reg.vibes;
-      const i = arr.indexOf(v);
-      if (i >= 0) arr.splice(i, 1);
-      else if (arr.length < 4) arr.push(v);
-      else { toast('Максимум 4 вайба'); return; }
-      renderRegStep();
-      haptic();
-    };
-  });
-
-  $$('[data-reg-occ]', layer).forEach(btn => {
-    btn.onclick = () => {
-      const id = btn.dataset.regOcc;
-      state.reg.occupation = state.reg.occupation === id ? '' : id;
-      renderRegStep();
-      haptic();
-    };
-  });
-
-  $$('[data-reg-platform]', layer).forEach(btn => {
-    btn.onclick = () => {
-      state.reg.platform = btn.dataset.regPlatform;
-      renderRegStep();
-      haptic();
-    };
-  });
-
-  $$('[data-reg-time]', layer).forEach(btn => {
-    btn.onclick = () => {
-      const id = btn.dataset.regTime;
-      const arr = state.reg.playTimes;
-      const i = arr.indexOf(id);
-      if (i >= 0) arr.splice(i, 1); else arr.push(id);
-      renderRegStep();
-      haptic();
-    };
-  });
-
-  $$('[data-reg-day]', layer).forEach(btn => {
-    btn.onclick = () => {
-      const id = btn.dataset.regDay;
-      const arr = state.reg.playDays;
-      const i = arr.indexOf(id);
-      if (i >= 0) arr.splice(i, 1); else arr.push(id);
-      renderRegStep();
-      haptic();
-    };
-  });
-
-  const prevBtn = $('[data-reg-prev]', layer);
-  if (prevBtn) prevBtn.onclick = () => {
-    if (state.regStep > 0){ state.regStep--; renderRegStep(); haptic(); }
-  };
-
-  const nextBtn = $('[data-reg-next]', layer);
-  if (nextBtn) nextBtn.onclick = () => {
-    const r = state.reg;
+  const next = $('[data-reg-next]', layer);
+  if (next) next.onclick = () => {
     if (state.regStep === 1){
       r.name = ($('#regName').value || '').trim();
       r.age = ($('#regAge').value || '').trim();
       if (!r.name){ toast('Введите имя'); return; }
-      if (!r.age || Number(r.age) < 16){ toast('Укажите возраст от 16'); return; }
+      if (!r.age || Number(r.age) < 16){ toast('Возраст от 16'); return; }
       if (!r.gender){ toast('Выберите пол'); return; }
     }
     if (state.regStep === 2){
@@ -3654,287 +1985,123 @@ function bindRegEvents(){
       if (!r.city){ toast('Укажите город'); return; }
       if (!r.mode) r.mode = 'gamer';
     }
-    if (state.regStep === 4){
-      const sch = $('#regSchedule');
-      if (sch) r.workSchedule = sch.value.trim();
-    }
     state.regStep = Math.min(REG_STEPS - 1, state.regStep + 1);
-    renderRegStep();
-    haptic();
+    saveDraft(); renderRegStep();
   };
 
-  const finishBtn = $('[data-reg-finish]', layer);
-  if (finishBtn) finishBtn.onclick = () => {
-    const r = state.reg;
-    const statusEl = $('#regStatus');
-    const aboutEl = $('#regAbout');
-    if (statusEl) r.status = statusEl.value.trim();
-    if (aboutEl) r.about = aboutEl.value.trim();
-
-    const oldProfile = state.profile || {};
-    state.profile = {
-      id: 'me',
-      name: r.name || 'Гость',
-      age: r.age || '',
-      gender: r.gender || 'f',
-      mode: r.mode || 'gamer',
-      city: r.city || '—',
-      occupation: r.occupation || 'none',
-      workSchedule: r.workSchedule || '',
-      games: r.games || [],
-      platform: r.platform || '',
-      customPlatform: r.customPlatform || '',
-      playTimes: r.playTimes || [],
-      customPlayTime: r.customPlayTime || '',
-      playDays: r.playDays || [],
-      interests: r.interests || [],
-      vibes: r.vibes || [],
-      photos: r.photos && r.photos.length ? r.photos : [
-        { kind:'gradient', grad:'linear-gradient(150deg,#4c1d95,#db2777)', emoji:'💜' }
-      ],
-      status: r.status || 'Просто смотрю',
-      about: r.about || 'Привет! Давай знакомиться.',
-      level: oldProfile.level || 1,
-      xp: oldProfile.xp ?? 25,
-      zodiac: oldProfile.zodiac || ''
-    };
-
-    state.registered = true;
-    persist();
-    closeRegistration();
-    updateBadges();
-    go('search');
-    refreshSearchCard();
-    toast(state.editMode ? 'Анкета сохранена ✨' : 'Добро пожаловать в Romantic 💜');
-    syncAllFromCloud();
+  const finish = $('[data-reg-finish]', layer);
+  if (finish) finish.onclick = async () => {
+    finish.disabled = true;
+    const prevText = finish.textContent;
+    finish.textContent = 'Сохранение...';
+    try {
+      const st = $('#regStatus'), ab = $('#regAbout');
+      if (st) r.status = st.value.trim();
+      if (ab) r.about = ab.value.trim();
+      const old = state.profile || {};
+      state.profile = {
+        id: getMyId(), name: r.name || 'Гость', age: r.age || '', gender: r.gender || 'f',
+        mode: r.mode || 'gamer', city: r.city || '—', occupation: r.occupation || 'none',
+        workSchedule: r.workSchedule || '', games: r.games || [], platform: r.platform || '',
+        playTimes: r.playTimes || [], playDays: r.playDays || [], interests: r.interests || [],
+        vibes: r.vibes || [], photos: r.photos && r.photos.length ? r.photos : [{ kind:'gradient', grad:'linear-gradient(150deg,#4c1d95,#db2777)', emoji:'💜' }],
+        status: r.status || 'Просто смотрю', about: r.about || '', level: old.level || 1, xp: old.xp ?? 25, zodiac: old.zodiac || ''
+      };
+      state.registered = true;
+      clearDraft();
+      persistLocalOnly();
+      const ok = await saveMyProfileToCloud();
+      closeRegistration();
+      updateBadges();
+      go('search');
+      refreshSearchCard();
+      toast(ok ? 'Анкета сохранена ✨' : 'Сохранено локально, проверьте облако');
+      syncAllFromCloud();
+    } catch (e) {
+      toast('Ошибка: ' + (e.message || e));
+    } finally {
+      finish.disabled = false;
+      finish.textContent = prevText;
+    }
   };
 }
 
-/* ============================================================
-   14. CLOUD SYNC HELPERS
-   ============================================================ */
 async function syncAllFromCloud(){
   if (!HAS_SUPABASE) return;
-  try {
-    const likes = await fetchLikesFromCloud();
-    if (likes.incoming.length){
-      state.incomingLikes = likes.incoming;
-    }
-    if (likes.outgoing.length){
-      likes.outgoing.forEach(p => {
-        if (!state.myLikes.some(x => String(x.id) === String(p.id))) state.myLikes.push(p);
-      });
-    }
-    updateBadges();
-    if (state.screen === 'likes') renderLikes();
-    if (state.screen === 'chats') renderChats();
-  } catch (e) {}
+  const likes = await fetchLikesFromCloud();
+  state.incomingLikes = likes.incoming || [];
+  likes.outgoing.forEach(p => { if (!state.myLikes.some(x => String(x.id) === String(p.id))) state.myLikes.push(p); });
+  updateBadges();
+  if (state.screen === 'likes') renderLikes();
+  if (state.screen === 'chats') renderChats();
   if (state.screen === 'random') refreshCloudPool();
 }
 
-/* ============================================================
-   15. EVENT LISTENERS
-   ============================================================ */
 function bindGlobalEvents(){
-  $$('.tab').forEach(tab => {
-    tab.onclick = () => go(tab.dataset.tab);
-  });
-
+  $$('.tab').forEach(t => t.onclick = () => go(t.dataset.tab));
   $('#btnBack').onclick = () => {
-    if (!state.registered){
-      if (state.regStep > 0){
-        state.regStep--;
-        renderRegStep();
-        haptic();
-      }
-      return;
-    }
+    if (!state.registered){ if (state.regStep > 0){ state.regStep--; renderRegStep(); } return; }
     if (sheetOpenFlag){ closeSheet(); return; }
-    if (state.screen !== 'search'){ go('search'); return; }
-    if (state.editMode && !$('#regLayer').hidden){ closeRegistration(); return; }
-    try { tg.close(); } catch (e) {}
+    if (!state.editMode && !$('#regLayer').hidden) return;
+    if (!$('#regLayer').hidden){ closeRegistration(); return; }
+    if (state.screen !== 'search') go('search');
   };
-
-  $('#btnMin').onclick = () => {
-    try { tg.close(); } catch (e) {}
-  };
-
-  $('#btnMenu').onclick = () => {
-    openSettings();
-    haptic();
-  };
-
-  if (IS_TG && tg.BackButton){
-    tg.BackButton.onClick(() => {
-      $('#btnBack').click();
-    });
-  }
-
-  $('#btnEditProfile').onclick = () => {
-    openRegistration(true);
-    haptic();
-  };
-
+  $('#btnMin').onclick = () => { try { tg.close(); } catch (e) {} };
+  $('#btnMenu').onclick = openSettings;
+  $('#btnEditProfile').onclick = () => openRegistration(true);
   $('#btnPreview').onclick = () => {
     if (!state.profile) return;
-    openSheet(`
-      <div class="sheet-head">
-        <h3>Так видят вас</h3>
-        <button class="sheet-close" data-close type="button">✕</button>
-      </div>
-      <div id="previewCard"></div>
-      <div style="margin-top:14px">
-        <button class="btn-primary" id="btnEditFromPreview" type="button">Редактировать анкету</button>
-      </div>
-    `);
-    const myGames = state.profile.games || [];
-    mountProfileCard($('#previewCard'), state.profile, { sharedWith: myGames });
-    $('#btnEditFromPreview').onclick = () => {
-      closeSheet();
-      openRegistration(true);
-    };
+    openSheet(`<div class="sheet-head"><h3>Так видят вас</h3><button class="sheet-close" data-close type="button">✕</button></div><div id="previewCard"></div>`);
+    mountProfileCard($('#previewCard'), state.profile);
   };
-
-  $('#likesSeg').onclick = (e) => {
-    const btn = e.target.closest('[data-ltab]');
-    if (!btn) return;
-    state.likesTab = btn.dataset.ltab;
-    renderLikes();
-    haptic();
+  $('#likesSeg').onclick = e => { const b = e.target.closest('[data-ltab]'); if (b){ state.likesTab = b.dataset.ltab; renderLikes(); } };
+  $('#likesContent').onclick = e => {
+    const g = e.target.closest('[data-go]'); if (g){ go(g.dataset.go); return; }
+    const c = e.target.closest('[data-like-card]'); if (c){ const p = [...state.incomingLikes, ...state.myLikes].find(x => String(x.id) === String(c.dataset.likeCard)); if (p) openChat(p.id); }
   };
-
-  $('#likesContent').onclick = (e) => {
-    const goBtn = e.target.closest('[data-go]');
-    if (goBtn){ go(goBtn.dataset.go); return; }
-    const card = e.target.closest('[data-like-card]');
-    if (card){ openLikeProfileSheet(card.dataset.likeCard); haptic(); }
-  };
-
   $('#btnLike').onclick = () => randomAct('like');
   $('#btnSkip').onclick = () => randomAct('skip');
-
-  $('#chatSearch').oninput = (e) => {
-    state.chatQuery = e.target.value || '';
-    renderChats();
+  $('#chatSearch').oninput = e => { state.chatQuery = e.target.value || ''; renderChats(); };
+  $('#matchesList').onclick = e => {
+    const g = e.target.closest('[data-go]'); if (g){ go(g.dataset.go); return; }
+    const t = e.target.closest('[data-chat]'); if (t) openChat(t.dataset.chat);
   };
-
-  $('#matchesList').onclick = (e) => {
-    const goBtn = e.target.closest('[data-go]');
-    if (goBtn){ go(goBtn.dataset.go); return; }
-    const thread = e.target.closest('[data-chat]');
-    if (thread){ openChat(thread.dataset.chat); haptic(); }
-  };
-
-  $('#profStatus').onchange = (e) => {
+  $('#profStatus').onchange = async e => {
     if (!state.profile) return;
     state.profile.status = e.target.value.trim();
-    persist();
-    if (state.screen === 'search') refreshSearchCard();
+    await persist();
+    refreshSearchCard();
     toast('Статус обновлён');
   };
-
-  $('#btnLevel').onclick = () => {
-    if (state.profile) openLevelSheet(state.profile, true);
-  };
-
-  $('#btnSub').onclick = () => {
-    openSheet(`
-      <div class="sheet-head">
-        <h3>Romantic Premium</h3>
-        <button class="sheet-close" data-close type="button">✕</button>
-      </div>
-      <p class="reg-sub" style="max-width:none">Безлимитные лайки, суперлайки, приоритет в поиске и буст анкеты.</p>
-      <ul class="rules">
-        <li>Безлимит лайков каждый день</li>
-        <li>5 суперлайков в день</li>
-        <li>Буст анкеты раз в неделю</li>
-        <li>Отметка Premium в профиле</li>
-      </ul>
-      <button class="btn-primary" style="margin-top:16px" data-close type="button">Понятно</button>
-    `);
-  };
-
-  $('#btnBoost').onclick = () => toast('Буст пока в разработке 🚀');
-  $('#btnSettings').onclick = () => openSettings();
-  $('#btnSupport').onclick = () => {
-    openSheet(`
-      <div class="sheet-head">
-        <h3>Поддержка</h3>
-        <button class="sheet-close" data-close type="button">✕</button>
-      </div>
-      <p class="reg-sub" style="max-width:none">Если нашли ошибку или хотите предложить идею — напишите в чат бота или в Telegram поддержки.</p>
-      <button class="btn-primary" data-close type="button">Закрыть</button>
-    `);
-  };
-
+  $('#btnLevel').onclick = () => { if (state.profile) openLevelSheet(state.profile); };
+  $('#btnSettings').onclick = openSettings;
+  $('#btnBoost').onclick = () => toast('Буст в разработке');
+  $('#btnSub').onclick = () => toast('Premium в разработке');
+  $('#btnSupport').onclick = () => toast('Напишите в чат бота');
   $('#backdrop').onclick = closeSheet;
-
-  $('#sheetBody').onclick = (e) => {
+  $('#sheetBody').onclick = e => {
     if (e.target.closest('[data-close]')){ closeSheet(); return; }
-
-    const toggleEl = e.target.closest('[data-toggle]');
-    if (toggleEl){
-      toggleSetting(toggleEl.dataset.toggle);
-      return;
-    }
-
-    if (e.target.closest('[data-open-theme-picker]')){
-      openThemePicker();
-      haptic();
-      return;
-    }
-
-    const themeBtn = e.target.closest('[data-pick-theme]');
-    if (themeBtn){
-      const id = themeBtn.dataset.pickTheme;
-      state.settings.theme = id;
-      applyThemeById(id);
-      persist();
-      closeSheet();
-      toast('Тема применена 🎨');
-      haptic();
-      return;
-    }
-
-    if (e.target.closest('[data-open-custom-theme]')){
-      openCustomThemePicker();
-      haptic();
-      return;
-    }
-
-    const lvlTab = e.target.closest('[data-lvl-tab]');
-    if (lvlTab){
-      renderLevelTab(lvlTab.dataset.lvlTab);
-      haptic();
-      return;
+    const tgEl = e.target.closest('[data-toggle]');
+    if (tgEl && tgEl.dataset.toggle === 'winter'){
+      state.winter = !state.winter; applyWinter(); persistLocalOnly(); openSettings();
     }
   };
 }
 
-/* ============================================================
-   16. BOOT
-   ============================================================ */
 async function bootApp(){
   load();
-  applyThemeById(state.settings.theme || 'system');
   applyWinter();
-
   const cloudProfile = await loadMyProfileFromCloud();
   if (cloudProfile){
     state.profile = cloudProfile;
     state.registered = true;
-    persist();
+    persistLocalOnly();
   }
-
-  await preloadAllMedia();
-
   if (state.registered){
-    fillRandomPool();
     updateBadges();
     go('search');
     refreshSearchCard();
     syncAllFromCloud();
-    if (HAS_SUPABASE) refreshCloudPool();
     notifyOnline();
   } else {
     openRegistration(false);
