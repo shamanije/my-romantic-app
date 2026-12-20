@@ -1256,22 +1256,18 @@ button{font-family:inherit}
 
 <script>
 /* ============================================================
-   SUPABASE CONFIG
-   Вставьте сюда URL и anon key вашего проекта Supabase.
-   Если оставить как есть — приложение работает локально + с демо-анкетами.
+   SUPABASE CONFIG (уже заполнено)
    ============================================================ */
 const SUPABASE_CONFIG = {
-  url: 'ВСТАВЬТЕ_СЮДА_URL',
-  anonKey: 'ВСТАВЬТЕ_СЮДА_ANON_KEY',
+  url: 'https://islkemqxbqphqgkeyfoa.supabase.co',
+  anonKey: 'sb_publishable_lRZGkNJAeGlA8kgzXk1iTA_ggVaE25a',
   bucket: 'media'
 };
 
 const HAS_SUPABASE = !!(
   window.supabase &&
   SUPABASE_CONFIG.url &&
-  !SUPABASE_CONFIG.url.includes('ВСТАВЬТЕ') &&
-  SUPABASE_CONFIG.anonKey &&
-  !SUPABASE_CONFIG.anonKey.includes('ВСТАВЬТЕ')
+  SUPABASE_CONFIG.anonKey
 );
 
 const sb = HAS_SUPABASE
@@ -1306,7 +1302,6 @@ function haptic(type = 'light'){
   try { tg.HapticFeedback.impactOccurred(type); } catch (e) {}
 }
 
-/* Идентификатор текущего пользователя (Telegram ID или локальный демо-ID) */
 function getMyId(){
   const tgId = tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id;
   if (tgId) return String(tgId);
@@ -1514,7 +1509,7 @@ async function sendMessageToCloud(peerId, text){
 }
 
 /* ============================================================
-   0.2 MEDIA STORAGE (Supabase Storage + IndexedDB fallback)
+   0.2 MEDIA STORAGE
    ============================================================ */
 const MEDIA_DB = 'romantic_media_v1';
 const MEDIA_STORE = 'media';
@@ -1607,7 +1602,6 @@ async function addMediaFile(file){
   const ext = isVideo ? 'mp4' : 'jpg';
   const kind = isVideo ? 'video' : 'image';
 
-  /* 1. Пробуем загрузить в Supabase Storage */
   if (HAS_SUPABASE){
     try {
       const path = `photos/${mediaId}.${ext}`;
@@ -1631,7 +1625,6 @@ async function addMediaFile(file){
     }
   }
 
-  /* 2. Локальный fallback в IndexedDB */
   try { await idbPut(mediaId, blob); }
   catch (e){ toast('Не удалось сохранить файл'); return null; }
   mediaUrls.set(mediaId, URL.createObjectURL(blob));
@@ -2113,7 +2106,6 @@ function schedulePlaceholder(occ){
   return 'Например: 5/2, удалёнка, сменный';
 }
 
-/* Демо-анкеты, чтобы поиск и лайки не пустовали */
 const DEMO_PROFILES = [
   {
     id: 'demo_alice',
@@ -3229,7 +3221,7 @@ function openCustomThemePicker(){
 }
 
 /* ============================================================
-   12. WINTER DECOR (снежинки, гирлянда)
+   12. WINTER DECOR
    ============================================================ */
 function initSnowfall(){
   const box = $('#snowfall');
@@ -3744,12 +3736,10 @@ async function syncAllFromCloud(){
    15. EVENT LISTENERS
    ============================================================ */
 function bindGlobalEvents(){
-  /* Табы */
   $$('.tab').forEach(tab => {
     tab.onclick = () => go(tab.dataset.tab);
   });
 
-  /* Кнопка Назад */
   $('#btnBack').onclick = () => {
     if (!state.registered){
       if (state.regStep > 0){
@@ -3780,7 +3770,6 @@ function bindGlobalEvents(){
     });
   }
 
-  /* Редактировать анкету / предпросмотр */
   $('#btnEditProfile').onclick = () => {
     openRegistration(true);
     haptic();
@@ -3806,7 +3795,6 @@ function bindGlobalEvents(){
     };
   };
 
-  /* Лайки: переключение вкладок */
   $('#likesSeg').onclick = (e) => {
     const btn = e.target.closest('[data-ltab]');
     if (!btn) return;
@@ -3822,11 +3810,9 @@ function bindGlobalEvents(){
     if (card){ openLikeProfileSheet(card.dataset.likeCard); haptic(); }
   };
 
-  /* Поиск: лайк / скип */
   $('#btnLike').onclick = () => randomAct('like');
   $('#btnSkip').onclick = () => randomAct('skip');
 
-  /* Чаты: поиск и открытие */
   $('#chatSearch').oninput = (e) => {
     state.chatQuery = e.target.value || '';
     renderChats();
@@ -3839,7 +3825,6 @@ function bindGlobalEvents(){
     if (thread){ openChat(thread.dataset.chat); haptic(); }
   };
 
-  /* Профиль: статус, уровень, подписка, буст, настройки, поддержка */
   $('#profStatus').onchange = (e) => {
     if (!state.profile) return;
     state.profile.status = e.target.value.trim();
@@ -3882,10 +3867,8 @@ function bindGlobalEvents(){
     `);
   };
 
-  /* Закрытие шторки */
   $('#backdrop').onclick = closeSheet;
 
-  /* Делегирование внутри шторки */
   $('#sheetBody').onclick = (e) => {
     if (e.target.closest('[data-close]')){ closeSheet(); return; }
 
@@ -3936,7 +3919,6 @@ async function bootApp(){
   applyThemeById(state.settings.theme || 'system');
   applyWinter();
 
-  /* Пробуем загрузить профиль из Supabase */
   const cloudProfile = await loadMyProfileFromCloud();
   if (cloudProfile){
     state.profile = cloudProfile;
@@ -3946,7 +3928,6 @@ async function bootApp(){
 
   await preloadAllMedia();
 
-  /* Если в Telegram и профиль в облаке есть — обновляем остальные данные */
   if (state.registered){
     fillRandomPool();
     updateBadges();
@@ -3956,7 +3937,6 @@ async function bootApp(){
     if (HAS_SUPABASE) refreshCloudPool();
     notifyOnline();
   } else {
-    /* Регистрация */
     openRegistration(false);
   }
 }
